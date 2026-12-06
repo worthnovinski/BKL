@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://djaaweuld5yp1"]
+
+[ext_resource type="Texture2D" uid="uid://qa37ogwq0mb6" path="res://NineSlice/dialog_dark_48x48.png" id="1_t81pj"]
+[ext_resource type="Script" uid="uid://c4ksuc744uxnq" path="res://orthographyTab.gd" id="2_qvr3a"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e8qjp"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1198302702]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=538495143]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.0
+offset_top = -250.0
+offset_right = 183.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_t81pj")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+script = ExtResource("2_qvr3a")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect" unique_id=1950838352]
+material = SubResource("CanvasItemMaterial_e8qjp")
+layout_mode = 0
+offset_left = 11.0
+offset_top = 4.0
+offset_right = 541.0
+offset_bottom = 412.0
+offset_transform_enabled = true
+
+[node name="PrompLabel" type="Label" parent="NinePatchRect/VBoxContainer" unique_id=2014993986]
+texture_filter = 1
+layout_mode = 2
+offset_transform_position = Vector2(0, 15)
+theme_override_font_sizes/font_size = 24
+text = "Spelling rules:"
+
+[node name="Label" type="Label" parent="NinePatchRect/VBoxContainer" unique_id=1070295933]
+layout_mode = 2
+text = "ay as in way (ayer as in sayer)
+ai as in like (iar as in friar)
+ah as in at (air as in fairy)
+aw as in saw (or as in or)
+ea as in eat (ear as in ear)
+oo as in hood (oar as in oar)
+e as in met (err as in ferry)
+ew as in crew 
+u as in strut (er as in her)
+ou as in out (our as in our)
+o as in no
+or as in or
+i as in it
+HIT O TO LEAVE THIS SCREEN"

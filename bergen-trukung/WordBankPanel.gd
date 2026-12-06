@@ -1,5 +1,5 @@
 class_name WordBankPanel
-extends PanelContainer
+extends NinePatchRect
 
 @export var word_chip_scene: PackedScene
 @onready var known_zone: HFlowContainer = %KnownBankZone

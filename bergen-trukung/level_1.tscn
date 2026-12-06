@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dq5k03jrobxbu" path="res://Mikil.tscn" id="12_27bay"]
 [ext_resource type="Texture2D" uid="uid://17bmvalwqoy3" path="res://Structures/Buildings/Interior/Interior_Props_01.png" id="13_ggavl"]
 [ext_resource type="Texture2D" uid="uid://dbxr4ktwwdyif" path="res://Structures/Buildings/Interior/Interior_Walls_01.png" id="14_ubhxj"]
+[ext_resource type="PackedScene" uid="uid://djaaweuld5yp1" path="res://OrthographyTab.tscn" id="16_65or1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rka8t"]
 texture = ExtResource("2_rka8t")
@@ -5951,3 +5952,5 @@ z_index = 2
 texture_filter = 1
 tile_map_data = PackedByteArray("AAABAA8AAAANACMAAAACAA8AAAAPACMAAAADAA8AAAAPACMAAAAEAA8AAAAQACMAAAD+/w8AAAAQACMAAAD9/w8AAAAPACMAAAD8/w8AAAAPACMAAAABABAAAAANACUAAAACABAAAAAPACUAAAADABAAAAAPACUAAAAEABAAAAAQACUAAAD+/xAAAAAQACUAAAD9/xAAAAAPACUAAAD8/xAAAAAPACUAAAD7/xAAAAAQACQAAAD7/xEAAAAQACQAAAA=")
 tile_set = SubResource("TileSet_jas30")
+
+[node name="CanvasLayer3" parent="." unique_id=1198302702 instance=ExtResource("16_65or1")]
