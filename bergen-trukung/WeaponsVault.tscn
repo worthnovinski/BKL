@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://chdqhavrmql5f"]
+
+[ext_resource type="Script" uid="uid://dcom4ali84vi1" path="res://WeaponsVault.gd" id="1_hh25w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eh0kw"]
+size = Vector2(58, 20)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1000772555]
+script = ExtResource("1_hh25w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=117564613]
+shape = SubResource("RectangleShape2D_eh0kw")

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://crqmr0y0rh267"]
+
+[ext_resource type="Script" uid="uid://oqgs7jjb4uhv" path="res://WordChip.gd" id="1_txujd"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=2042308082]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_txujd")
+
+[node name="Label" type="Label" parent="." unique_id=203131016]
+layout_mode = 2

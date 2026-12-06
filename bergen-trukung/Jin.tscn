@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://esunyka814w3"]
+
+[ext_resource type="Script" uid="uid://bktr78uufp0m6" path="res://jin.gd" id="1_4vpca"]
+[ext_resource type="Texture2D" uid="uid://blqdsem0dbh4g" path="res://assets copy/Sprites/npcs/herbalist/herbalist_idle_right_strip_2f.png" id="1_688tw"]
+[ext_resource type="Texture2D" uid="uid://cwc1nh72pkidt" path="res://Portraits/96x96_3x/herbalist_neutral.png" id="2_06x1g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eh0kw"]
+size = Vector2(12, 18)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1337595891]
+script = ExtResource("1_4vpca")
+npc_name = "Jin"
+default_portrait = ExtResource("2_06x1g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1470830476]
+shape = SubResource("RectangleShape2D_eh0kw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1965282031]
+texture_filter = 1
+texture = ExtResource("1_688tw")
+hframes = 2

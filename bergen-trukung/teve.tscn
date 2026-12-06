@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dlptycwr54hsc"]
+
+[ext_resource type="Texture2D" uid="uid://bbkanx62bdv60" path="res://assets copy/Sprites/npcs/shepherd/shepherd_idle_down_strip_2f.png" id="1_h4w6u"]
+[ext_resource type="Script" uid="uid://bswsumh1currv" path="res://teve.gd" id="1_jjral"]
+[ext_resource type="Texture2D" uid="uid://bxgm4qth3ssk3" path="res://Portraits/32x32/shepherd_neutral.png" id="2_h4irt"]
+[ext_resource type="Texture2D" uid="uid://bp3oym21ap18i" path="res://Portraits/32x32/shepherd_sad.png" id="3_pk1wy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjral"]
+size = Vector2(16, 19)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=162936674]
+script = ExtResource("1_jjral")
+default_portrait = ExtResource("2_h4irt")
+portraits = Dictionary[String, Texture2D]({
+"shepherdsad": ExtResource("3_pk1wy")
+})
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=855025608]
+position = Vector2(-1, -1.5)
+shape = SubResource("RectangleShape2D_jjral")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=943819210]
+texture_filter = 1
+texture = ExtResource("1_h4w6u")
+hframes = 2

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ctd7kj35ias6"]
+
+[ext_resource type="Script" uid="uid://jgemwndoamsw" path="res://SoundChangeDecoded.gd" id="1_pptrq"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=974633514]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_pptrq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1559882454]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=497112154]
+layout_mode = 2
+text = "Sound Change Decoder"
+
+[node name="UnknownWordsOption" type="OptionButton" parent="VBoxContainer" unique_id=1921021662]
+layout_mode = 2
+
+[node name="PreviewLabel" type="Label" parent="VBoxContainer" unique_id=363259270]
+layout_mode = 2
+
+[node name="RulesContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1815044213]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=18354837]
+layout_mode = 2
+
+[node name="ApplyButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=382682510]
+layout_mode = 2
+text = "Apply"
+
+[node name="CloseButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=25996279]
+layout_mode = 2
+text = "Close"

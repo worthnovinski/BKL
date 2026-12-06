@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dq5k03jrobxbu"]
+
+[ext_resource type="Script" uid="uid://pwguaebovn6h" path="res://mikil.gd" id="1_klxpo"]
+[ext_resource type="Texture2D" uid="uid://7xg67g4ribwn" path="res://assets copy/Sprites/npcs/blacksmith/blacksmith_idle_left_strip_2f.png" id="2_klxpo"]
+[ext_resource type="Texture2D" uid="uid://dto17yuoq0tk2" path="res://Portraits/32x32/blacksmith_neutral.png" id="2_woe3i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eh0kw"]
+size = Vector2(14, 15)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1442104041]
+script = ExtResource("1_klxpo")
+default_portrait = ExtResource("2_woe3i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=60553869]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_eh0kw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1656334966]
+texture_filter = 1
+texture = ExtResource("2_klxpo")
+hframes = 2

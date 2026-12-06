@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://oh8f4ksin3kg"]
+
+[ext_resource type="Texture2D" uid="uid://w3dfrhkguik0" path="res://assets copy/Sprites/npcs/grandma/grandma_idle_right_strip_2f.png" id="1_dvrr6"]
+[ext_resource type="Script" uid="uid://bg82koxylbk3e" path="res://marsi.gd" id="1_qt5bl"]
+[ext_resource type="Texture2D" uid="uid://cv4sx8lcp7aby" path="res://Portraits/32x32/grandma_neutral.png" id="2_vbqhd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eh0kw"]
+size = Vector2(17, 18)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=913151501]
+script = ExtResource("1_qt5bl")
+npc_name = "Old Lady"
+default_portrait = ExtResource("2_vbqhd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2069961559]
+texture_filter = 1
+texture = ExtResource("1_dvrr6")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1550557538]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_eh0kw")

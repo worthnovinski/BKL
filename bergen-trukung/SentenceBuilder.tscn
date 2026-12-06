@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://lhn6dejbtpq4"]
+
+[ext_resource type="Script" uid="uid://vas2h80qq7dl" path="res://SentenceBuilder.gd" id="1_pf0jk"]
+[ext_resource type="Script" uid="uid://c2ryflfy2fce" path="res://WordDropZone.gd" id="2_nwm7y"]
+[ext_resource type="PackedScene" uid="uid://crqmr0y0rh267" path="res://WordChip.tscn" id="2_pf0jk"]
+[ext_resource type="Texture2D" uid="uid://qa37ogwq0mb6" path="res://NineSlice/dialog_dark_48x48.png" id="3_qvi2e"]
+[ext_resource type="Script" uid="uid://cneur25nw5xu2" path="res://WordBankPanel.gd" id="5_okr3m"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e8qjp"]
+content_margin_left = 55.0
+content_margin_top = 17.0
+content_margin_right = 5.0
+content_margin_bottom = 24.0
+texture = ExtResource("3_qvi2e")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e8qjp"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qvi2e"]
+content_margin_left = 25.0
+content_margin_top = 25.0
+content_margin_right = 25.0
+content_margin_bottom = 25.0
+texture = ExtResource("3_qvi2e")
+
+[node name="Control" type="Control" unique_id=2039606930]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pf0jk")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1792108835]
+texture_filter = 1
+custom_minimum_size = Vector2(600, 220)
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 220.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_e8qjp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2104606967]
+material = SubResource("CanvasItemMaterial_e8qjp")
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="PrompLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=264481160]
+texture_filter = 1
+layout_mode = 2
+offset_transform_position = Vector2(0, 15)
+theme_override_font_sizes/font_size = 24
+text = " Arrange your words: "
+
+[node name="SentenceDropZone" type="HFlowContainer" parent="PanelContainer/VBoxContainer" unique_id=424570302]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2_nwm7y")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=2139358919]
+layout_mode = 2
+
+[node name="Clear" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1662500427]
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Clear"
+
+[node name="Submit" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=250278938]
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Submit
+"
+
+[node name="WordBankPanel" type="PanelContainer" parent="." unique_id=1137160447]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -378.0
+offset_right = -83.0
+offset_bottom = 230.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_qvi2e")
+script = ExtResource("5_okr3m")
+word_chip_scene = ExtResource("2_pf0jk")
+
+[node name="TabContainer" type="TabContainer" parent="WordBankPanel" unique_id=866417095]
+layout_mode = 2
+current_tab = 0
+clip_tabs = false
+tab_0/title = "Known Words"
+tab_1/title = "Unknown Words"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="WordBankPanel/TabContainer" unique_id=988939904]
+layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "Known Words"
+
+[node name="KnownBankZone" type="HFlowContainer" parent="WordBankPanel/TabContainer/ScrollContainer" unique_id=1566950838]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+offset_transform_enabled = true
+script = ExtResource("2_nwm7y")
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="WordBankPanel/TabContainer" unique_id=753793796]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "Unknown Words"
+
+[node name="UnknownBankZone" type="HFlowContainer" parent="WordBankPanel/TabContainer/ScrollContainer2" unique_id=1218872329]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_nwm7y")
