@@ -27,7 +27,6 @@ func open_decoder(preselected_word: String = "") -> void:
 	show()
 
 func refresh() -> void:
-	# 1. Populate dropdown with discovered words that still have "???" definition
 	word_dropdown.clear()
 	for word in Lexicon.discovered_words:
 		if Lexicon.get_definition(word) == "???":
@@ -37,7 +36,6 @@ func refresh() -> void:
 	if word_dropdown.item_count == 0:
 		preview_label.text = "No unknown words to decode!"
 	
-	# 2. Rebuild checkboxes for unlocked sound-change rules
 	for child in rules_container.get_children():
 		child.queue_free()
 	rule_checkboxes.clear()

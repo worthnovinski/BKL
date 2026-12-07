@@ -9,13 +9,11 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	var dragged_chip: Control = data
 	var chip: Control
 	
-	# If dragged from the WordBank, create a copy so the original stays in the bank!
 	if dragged_chip.get_parent() != self:
 		chip = dragged_chip.duplicate()
 		add_child(chip)
 		chip.setup(dragged_chip.word_id, dragged_chip.display_text, dragged_chip.origin_container)
 	else:
-		# Already in the drop zone: just reorder it
 		chip = dragged_chip
 	
 	if auto_sort_alphabetically:

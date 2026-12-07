@@ -2,7 +2,6 @@ extends Node
 
 signal lexicon_updated
 
-# Master dictionary of all words in your game world (lowercase keys)
 var master_dictionary: Dictionary = {
 	"hello": "hello",
 	"arthur": "A name. My name, to be exact.",
@@ -73,14 +72,18 @@ var master_dictionary: Dictionary = {
 	"faitirz" : "fighters",
 	"sa" : "it is a",
 	"trin" : "train",
+	"yul":"you'll",
+	"wood" : "would or wood",
+	"wut" : "what",
+	"ground" : "ground",
+	"givin" : "given",
+	"hil" : "help"
 	
 	
 }
 
-# Arthur's discovered words: { "word": "definition or ???" }
 var discovered_words: Dictionary = {}
 
-# Words Arthur already understands at the start of the game
 var known_words: Dictionary = {
 	"hello": true,
 	"arthur": true,
@@ -124,8 +127,12 @@ var known_words: Dictionary = {
 	"iz": true,
 	"tha": true,
 	"yes": true,
-	"faitirz" : true
-	
+	"faitirz" : true,
+	"izint" : true,
+	"this" : true,
+	"wood" : true,
+	"wut" : true,
+	"givin" : true
 	
 
 	
@@ -133,7 +140,7 @@ var known_words: Dictionary = {
 
 func record_sentence(sentence: String) -> void:
 	var regex := RegEx.new()
-	regex.compile("[A-Za-z'-]+") # Extracts words while ignoring punctuation
+	regex.compile("[A-Za-z'-]+")
 	
 	var changed := false
 	for match_result in regex.search_all(sentence):
@@ -158,7 +165,6 @@ func learn_word(word: String) -> void:
 	known_words[key] = true
 	discovered_words[key] = get_definition(key)
 	
-	# Automatically unlock any sound-change rules associated with this word
 	if etymology_data.has(key):
 		var word_rules: Array = etymology_data[key].get("rules", [])
 		for rule_id in word_rules:
@@ -168,7 +174,6 @@ func learn_word(word: String) -> void:
 
 signal rules_updated
 
-# All sound change rules in the game
 var all_rules: Dictionary = {
 	"drop_s_before_t": {
 		"name": "Initial s-drop before t",
@@ -193,7 +198,6 @@ var all_rules: Dictionary = {
 	
 }
 
-# Rules Arthur has unlocked so far
 var unlocked_rules: Array[String] = []
 
 func get_word_banks() -> Dictionary:
@@ -202,9 +206,9 @@ func get_word_banks() -> Dictionary:
 	
 	for word_id in discovered_words:
 		if known_words.has(word_id):
-			known_bank[word_id] = word_id # Or master_dictionary.get(word_id, word_id) if you want translations on the chip
+			known_bank[word_id] = word_id 
 		else:
-			unknown_bank[word_id] = word_id # Displays the phonetic word (e.g., "trinjir") on the chip
+			unknown_bank[word_id] = word_id 
 			
 	return {
 		"known": known_bank,
@@ -212,7 +216,6 @@ func get_word_banks() -> Dictionary:
 	}
 
 
-# Maps local unknown words to their English root & applicable sound-change rule IDs
 var etymology_data: Dictionary = {
 	"trinjir": {
 		"english": "stranger",
@@ -291,8 +294,6 @@ func try_decode_word(word: String, selected_rules: Array[String]) -> Dictionary:
 	var data: Dictionary = etymology_data[key]
 	var required: Array = data["rules"]
 	
-	# Succeed if at least one selected rule belongs to this word's rules
-	# (and no unrelated/wrong rules are selected)
 	var has_at_least_one_correct := false
 	var has_wrong_rule := false
 	
@@ -326,7 +327,7 @@ func _generate_partial_preview(word: String, selected_rules: Array[String]) -> S
 	if selected_rules.has("ee_to_i"):
 		temp = temp.replace("i", "ee").replace("i", "ee")
 	if selected_rules.has("drop_consonant_after_l") and temp.ends_with("l"):
-		temp = temp + 'f'
+		temp = temp + "f or " + temp + "p or " + temp + "t"
 	if selected_rules.has("ay_to_i"):
 		temp = temp.replace("i", "ay").replace("i", "ay")
 	if selected_rules.has("uh_to_e"):

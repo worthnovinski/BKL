@@ -12,11 +12,9 @@ func _ready() -> void:
 					"label": "[Construct a statement]",
 					"action": "build_statement",
 					"expected": [
-						# Phase 1: Starters
 						["hi"],
 						["helo"],
 						["or", "yew", "marsi"],
-						# Phase 2: Unlocked once knows_marsi is true
 						["jin", "tol", "mi", "yew", "plint", "theangz"],
 						["jin", "tol", "mi", "yew", "plint"],
 						["jin", "tol", "mi", "yew", "gro", "theangz"],
@@ -37,7 +35,6 @@ func _ready() -> void:
 						["dew", "yew", "gro"],
 						["yew", "gro", "theangz"],
 						["yew", "gro"],
-						# Phase 3: Unlocked once knows_bebisnaks is true
 						["wut", "or", "bebisnaks", "laik"],
 						["wut", "or", "bebisnaks"],
 						["wut", "dew", "bebisnaks", "look", "laik"],
@@ -64,7 +61,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 1: HI ---
 		"Starter_Hi": {
 			"text": "Hi thair, hev wi met? Ai dunno yer naim",
 			"choices": [
@@ -93,7 +89,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 2: OR YEW MARSI? ---
 		"Starter_Are_You_Marsi": {
 			"text": "Aim Marsi! Or yew lookin fur mi?",
 			"set_flags": ["knows_marsi"],
@@ -115,7 +110,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- PHASE 2: WHAT SHE PLANTS ---
 		"Garden_Reply": {
 			"text": "Ai dew gro theangz, tho aim no farmir or predewser laik Jin. Mi gardun duzent hev potitos or corn, si tew smawl.",
 			"choices": [
@@ -144,7 +138,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- PHASE 3A: DESCRIBE BEBISNAKS ---
 		"Describe_Bebisnaks": {
 			"text": "Thay or not big end lumpi laik potitos, nor thin end laird laik corn. Thay or e bit laik tha parts of e kawb, bet roundir. Thay or not thet culir ither.",
 			"choices": [
@@ -197,7 +190,6 @@ func _ready() -> void:
 			"choices": []
 		},
 
-		# --- PHASE 3B: KIN AI HEV (SUM)? ---
 		"Have_What": {
 			"text": "Hev wut?",
 			"choices": [
@@ -229,13 +221,11 @@ func _ready() -> void:
 func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -> String:
 	match target_node:
 		"route_main":
-			# Phase 1: Always available starters
 			if submitted_words in [["hi"], ["helo"]]:
 				return "Starter_Hi"
 			elif submitted_words == ["or", "yew", "marsi"]:
 				return "Starter_Are_You_Marsi"
 
-			# Phase 2: Only valid once player knows this is Marsi
 			if flags.get("knows_marsi", false):
 				if submitted_words in [
 					["jin", "tol", "mi", "yew", "plint", "theangz"],
@@ -261,7 +251,6 @@ func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -
 				]:
 					return "Garden_Reply"
 
-			# Phase 3: Only valid once player knows about bebisnaks
 			if flags.get("knows_bebisnaks", false):
 				if submitted_words in [
 					["wut", "or", "bebisnaks", "laik"],

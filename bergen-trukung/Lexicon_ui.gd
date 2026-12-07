@@ -17,7 +17,7 @@ func _refresh_list() -> void:
 		child.queue_free()
 		
 	var words := Lexicon.discovered_words.keys()
-	words.sort() # Alphabetical order
+	words.sort() 
 	
 	for word in words:
 		var lbl := Label.new()

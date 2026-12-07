@@ -12,7 +12,6 @@ func _ready() -> void:
 					"label": "[Construct a statement]",
 					"action": "build_statement",
 					"expected": [
-						# Phase 1: Starters
 						["hi"],
 						["wochih", "kall", "yirsel"],
 						["wochi", "kall", "yirsel"],
@@ -28,14 +27,12 @@ func _ready() -> void:
 						["faitgaid"],
 						["predewser"],
 						["predusser"],
-						# Phase 2: Unlocked once knows_faitgaid is true
 						["wut", "iz", "e", "faitgaid"],
 						["wut", "iz", "faitgaid"],
 						["wut", "iz", "e", "faitgait"],
 						["wut", "iz", "faitgait"],
-						["aim", "hir", "tew", "hilp"],
-						["aim", "hir", "tew", "ofer", "hilp"],
-						# Phase 3: Unlocked once heard_welir is true
+						["aim", "hir", "tew", "hil"],
+						["aim", "hir", "tew", "ofer", "hil"],
 						["welir"],
 						["wut", "welir"],
 						["wut", "wuz", "welir"],
@@ -76,7 +73,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 1: NAME ---
 		"Ask_Name_Reply": {
 			"text": "Aim Maik! End yew?",
 			"choices": [
@@ -90,7 +86,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 2: WUT OR YEW / WUT DEW YEW DEW ---
 		"What_Are_You_Reply": {
 			"text": "Aim tha faitgaid ov this tikimp.",
 			"set_flags": ["knows_faitgaid"],
@@ -118,7 +113,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 3: OR YEW (E) PREDEWSER ---
 		"Are_You_Predewser_Reply": {
 			"text": "No, Jin iz. Shi tandz tew tha wet ev mi.",
 			"choices": [
@@ -126,7 +120,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 4: OR YEW (E) FAITGAID ---
 		"Are_You_Faitgaid_Reply": {
 			"text": "Yes, aim tha faitgaid ov this tikimp.",
 			"set_flags": ["knows_faitgaid"],
@@ -135,7 +128,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 5: FAITGAID? ---
 		"Faitgaid_Only_Reply": {
 			"text": "Or yew ahskin if aim tha faitgaid?",
 			"choices": [
@@ -157,7 +149,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 6: PREDEWSER? ---
 		"Predewser_Only_Reply": {
 			"text": "Or yew ahskin if aim tha predewser?",
 			"choices": [
@@ -178,16 +169,14 @@ func _ready() -> void:
 			]
 		},
 
-		# --- PHASE 2: OFFER HELP ---
 		"Here_To_Help_Reply": {
-			"text": "Rili? Aim nawt shir hou yew plin tew, bet wi kood yewz ul tha hilp wi ken git. Our welir wuz dound lest wik, end hop hez bin hard sins.",
+			"text": "Rili? Aim nawt shir hou yew plin tew, bet wi kood yewz ul tha hil wi ken git. Our welir wuz dound lest wik, end hop hez bin hard sins.",
 			"set_flags": ["heard_welir"],
 			"choices": [
 				{ "label": "Continue", "next": "start" }
 			]
 		},
 
-		# --- PHASE 3: WELIR & HOURD ---
 		"What_Welir_Reply": {
 			"text": "Thet iz, or wuz, tha pirsun hew med tha spirz end grannaivz fer our faitirz. Hiz naim wuz Hourd, end nun no hou tew wirk metul laik him.",
 			"choices": [
@@ -238,13 +227,11 @@ func _ready() -> void:
 func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -> String:
 	match target_node:
 		"route_main":
-			# Phase 1: Always available starters
 			if submitted_words in [["hi"], ["wochih", "kall", "yirsel"], ["wochi", "kall", "yirsel"], ["wochih", "kall", "yirselh"]]:
 				return "Ask_Name_Reply"
 			elif submitted_words == ["wut", "or", "yew"]:
 				return "What_Are_You_Reply"
 			elif submitted_words == ["wut", "dew", "yew", "dew"]:
-				# If player already knows he is the faitgaid, explain what he does; otherwise introduce role first
 				if flags.get("knows_faitgaid", false):
 					return "Explain_Faitgaid"
 				return "What_Are_You_Reply"
@@ -257,14 +244,12 @@ func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -
 			elif submitted_words in [["predewser"], ["predusser"]]:
 				return "Predewser_Only_Reply"
 
-			# Phase 2: Only valid once player knows he is the faitgaid
 			if flags.get("knows_faitgaid", false):
 				if submitted_words in [["wut", "iz", "e", "faitgaid"], ["wut", "iz", "faitgaid"], ["wut", "iz", "e", "faitgait"], ["wut", "iz", "faitgait"]]:
 					return "Explain_Faitgaid"
-				elif submitted_words in [["aim", "hir", "tew", "hilp"], ["aim", "hir", "tew", "ofer", "hilp"]]:
+				elif submitted_words in [["aim", "hir", "tew", "hil"], ["aim", "hir", "tew", "ofer", "hil"]]:
 					return "Here_To_Help_Reply"
 
-			# Phase 3: Only valid once player has heard the word "welir"
 			if flags.get("heard_welir", false):
 				if submitted_words in [
 					["welir"],

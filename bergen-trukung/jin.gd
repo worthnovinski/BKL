@@ -12,7 +12,6 @@ func _ready() -> void:
 					"label": "[Construct a statement]",
 					"action": "build_statement",
 					"expected": [
-						# Phase 1: Starters
 						["hi"],
 						["wochih", "kall", "yirselh"],
 						["wochi", "kall", "yirsel"],
@@ -24,22 +23,19 @@ func _ready() -> void:
 						["or", "yew", "faitgaid"],
 						["faitgaid"],
 						["predewser"],
-						# Phase 2: Unlocked once knows_predewser is true
 						["wut", "iz", "e", "predewser"],
 						["wut", "iz", "predewser"],
 						["wut", "dew", "yew", "dew"],
-						["aim", "hir", "tew", "hilp"],
-						["aim", "hir", "tew", "ofer", "hilp"],
+						["aim", "hir", "tew", "hil"],
+						["aim", "hir", "tew", "ofer", "hil"],
 						["wut", "dew", "yew", "plint", "ich", "yir"],
 						["wut", "dew", "yew", "plint"],
-						# Crop Follow-ups: Unlocked once asked_what_she_plants is true
 						["hew", "plint", "uther", "crawps"],
 						["hew", "plint"],
 						["hew"],
 						["hew", "plint", "crawps"],
 						["wut", "uther", "crawps"],
 						["wut", "uther"],
-						# Phase 3: Unlocked once knows_marsi is true
 						["wer", "iz", "marsi"],
 						["wir", "iz", "marsi"]
 					],
@@ -63,7 +59,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 1: NAME ---
 		"Ask_Name_Reply": {
 			"text": "Aim Jin! End yew?",
 			"choices": [
@@ -77,7 +72,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 2: WOT OR YEW / WOT DEW YEW DEW HIR ---
 		"What_Are_You_Reply": {
 			"text": "Aim tha predewser ov this tikimp.",
 			"set_flags": ["knows_predewser"],
@@ -103,7 +97,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 3: OR YEW (E) PREDEWSER ---
 		"Are_You_Predewser_Reply": {
 			"text": "Aim tha predewser!",
 			"set_flags": ["knows_predewser"],
@@ -129,7 +122,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 4: FAITGAID ---
 		"Are_You_Faitgaid_Reply": {
 			"text": "No, Maik iz. hi tandz tew tha wet ev mi.",
 			"choices": [
@@ -143,7 +135,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- STARTER 5: PREDEWSER? ---
 		"Predewser_Only_Reply": {
 			"text": "Or yew ahskin if aim tha predewser?",
 			"choices": [
@@ -165,7 +156,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- PHASE 2: OFFER HELP & WHAT DO YOU PLANT ---
 		"Here_To_Help_Reply": {
 			"text": "Tiv tol mi yew mait look fur mi. Ai dunno hou yew plin tew fiks this fur es, but aim ulirs. Ich yir wi plint tha saim theangz et tha saim sizunz. Wi hev dun this sins bifer mi grimpawps ded wuz predewser. End oolusudin the crawps gro pyewni, ulredi wilt, or nawt et ul.",
 			"choices": [
@@ -227,7 +217,6 @@ func _ready() -> void:
 			]
 		},
 
-		# --- PHASE 3: EOIN & WHERE IS MARSI ---
 		"EOIN_Marsi_Hint": {
 			"speaker": "EOIN",
 			"portrait": "guide",
@@ -245,7 +234,6 @@ func _ready() -> void:
 func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -> String:
 	match target_node:
 		"route_main":
-			# Phase 1: Always available starters
 			if submitted_words in [["hi"], ["wochih", "kall", "yirselh"], ["wochi", "kall", "yirsel"]]:
 				return "Ask_Name_Reply"
 			elif submitted_words in [["wut", "or", "yew"], ["wut", "dew", "yew", "dew", "hir"]]:
@@ -259,16 +247,14 @@ func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -
 			elif submitted_words == ["predewser"]:
 				return "Predewser_Only_Reply"
 
-			# Phase 2: Only valid once player knows she is the predewser
 			if flags.get("knows_predewser", false):
 				if submitted_words in [["wut", "iz", "e", "predewser"], ["wut", "iz", "predewser"], ["wut", "dew", "yew", "dew"]]:
 					return "Explain_Predewser"
-				elif submitted_words in [["aim", "hir", "tew", "hilp"], ["aim", "hir", "tew", "ofer", "hilp"]]:
+				elif submitted_words in [["aim", "hir", "tew", "hil"], ["aim", "hir", "tew", "ofer", "hil"]]:
 					return "Here_To_Help_Reply"
 				elif submitted_words in [["wut", "dew", "yew", "plint", "ich", "yir"], ["wut", "dew", "yew", "plint"]]:
 					return "What_Plant_Reply"
 
-			# Crop Follow-ups: Only valid once player has asked what she plants
 			if flags.get("asked_what_she_plants", false):
 				if submitted_words in [["hew", "plint", "uther", "crawps"], ["hew", "plint"], ["hew"]]:
 					return "Who_Plants_Other"
@@ -277,7 +263,6 @@ func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -
 				elif submitted_words in [["wut", "uther", "crawps"], ["wut", "uther"]]:
 					return "What_Other_Crops"
 
-			# Phase 3: Only valid once player knows about Marsi
 			if flags.get("knows_marsi", false):
 				if submitted_words in [["wer", "iz", "marsi"], ["wir", "iz", "marsi"]]:
 					return "Where_Marsi_Reply"

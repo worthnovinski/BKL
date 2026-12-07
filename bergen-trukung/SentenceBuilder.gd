@@ -3,7 +3,7 @@ extends Control
 signal statement_submitted(word_ids: Array[String])
 
 @onready var sentence_zone: HFlowContainer = %SentenceDropZone
-@onready var word_bank: WordBankPanel = $WordBankPanel # Adjust path if not a direct child
+@onready var word_bank: WordBankPanel = $WordBankPanel 
 
 func _ready() -> void:
 	for btn in find_children("*", "BaseButton", true, false):

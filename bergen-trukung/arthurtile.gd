@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var tile_size: int = 16
-@export var move_speed: float = 0.25 # Time in seconds to move one tile
+@export var move_speed: float = 0.25 
 
 @onready var ray: RayCast2D = $RayCast2D
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D

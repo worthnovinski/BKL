@@ -226,6 +226,7 @@ size = Vector2(14, 16)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1776080147]
 script = ExtResource("1_te2i5")
+move_speed = 0.125
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1831595315]
 texture_filter = 1

@@ -23,8 +23,8 @@ var active_builder_choice: Dictionary = {}
 
 
 func _ready() -> void:
-	show() # Keep the CanvasLayer active so SoundChangeDecoder can open outside dialogue
-	dialogue_panel.hide() # Hide only the dialogue box window
+	show() 
+	dialogue_panel.hide()
 	hover_tooltip.hide()
 	
 	dialogue_text.meta_hover_started.connect(_on_word_hover_started)
@@ -79,7 +79,6 @@ func _show_node(node_id: String) -> void:
 	for rule_id in node_data.get("unlock_rules", []):
 		Lexicon.unlock_rule(rule_id)
 
-	# Set any NPC flags unlocked by this node
 	for flag_name in node_data.get("set_flags", []):
 		current_npc.flags[flag_name] = true
 
@@ -187,7 +186,7 @@ func close_dialogue() -> void:
 	active_builder_choice = {}
 	if sentence_builder != null:
 		sentence_builder.hide()
-	dialogue_panel.hide() # Hide only the dialogue window, not the whole CanvasLayer
+	dialogue_panel.hide() 
 	hover_tooltip.hide()
 	dialogue_finished.emit()
 

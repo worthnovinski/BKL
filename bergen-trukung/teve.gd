@@ -3,7 +3,6 @@ extends StaticBody2D
 
 @export var npc_name: String = "Tivin"
 @export var default_portrait: Texture2D
-## Map expression keys (e.g., "happy", "confused") to Texture2D files in the Inspector
 @export var portraits: Dictionary[String, Texture2D] = {}
 
 var flags: Dictionary = {}
@@ -43,13 +42,13 @@ var flags: Dictionary = {}
 		]
 	},
 	"Nodded": {
-		"text": "Ai dew nawt no wir yew er frem, bet ai kin til yir not frem hir, bet yul hahv tew tret mi thet our tikimp izint, or wozint, olweyz laik this. Mether necher hez not bin kaind, end our neberz letli hevent bin ither, swewpin in tew etek es et our loest mont. ",
+		"text": "Ai dew nawt no wir yew er frem, bet ai kin til yir nawt frem hir, bet yul hev tew tret mi thet our tikimp izint, or wozint, olweyz laik this. Mether necher hez nawt bin kaind, end our neberz letli hevent bin ither, swewpin in tew etek es et our loest mont. ",
 		"choices": [
 			{ "label": "Continue", "next": "How_Help" }
 		]
 	},
 	"How_Help": {
-		"text": "Wut brins yew hir? Ai wed ofer yew hilp or e mil, bet our ground hezint givin inef tew shir.",
+		"text": "Wut brins yew hir? Ai wood ofer yew hil or e mil, bet our ground hezint givin inef tew shir.",
 		"choices": [
 			{ "label": "[Construct a response]", "next": "How_Help_Response" }
 		]
@@ -64,16 +63,16 @@ var flags: Dictionary = {}
 				"label": "[Construct a statement]",
 				"action": "build_statement",
 				"expected": [
-					["hilp"],
-					["tew", "hilp"],
-					["ofer", "hilp"],
-					["hir", "tew", "hilp"],
-					["aim", "hir", "tew", "hilp"],
-					["tew", "ofer", "hilp"],
-					["aim", "hir", "tew", "ofer", "hilp"],
-					["aim", "hir", "tew", "hilp", "yew"],
-					["tew", "hilp", "yew"],
-					["hilp", "yew"]
+					["hil"],
+					["tew", "hil"],
+					["ofer", "hil"],
+					["hir", "tew", "hil"],
+					["aim", "hir", "tew", "hil"],
+					["tew", "ofer", "hil"],
+					["aim", "hir", "tew", "ofer", "hil"],
+					["aim", "hir", "tew", "hil", "yew"],
+					["tew", "hil", "yew"],
+					["hil", "yew"]
 				],
 				"next_on_success": "How_Help_Response_2",
 				"next_on_fail": "Teve_Confused_2"
@@ -87,12 +86,10 @@ var flags: Dictionary = {}
 				"label": "Tell him how you plan to help them",
 				"action": "build_statement",
 				"expected": [
-					# Farming / Predewser path
 					["ground"],
 					["necher"],
 					["mether", "necher"],
 					["yir", "ground"],
-					# Defense / Faitgaid path
 					["neberz"],
 					["yir", "neberz"],
 					["etek"],
@@ -114,7 +111,6 @@ var flags: Dictionary = {}
 		"choices": []
 	},
 
-	# --- REPEAT VISIT NODES ---
 	"repeat_start": {
 		"text": "Hi Arthur, initheang tew esk mi?",
 		"choices": [
@@ -122,7 +118,6 @@ var flags: Dictionary = {}
 				"label": "[Construct a statement]",
 				"action": "build_statement",
 				"expected": [
-					# Ask where the predewser / faitgaid is
 					["wir", "iz", "tha", "predewser"],
 					["wir", "iz", "predewser"],
 					["wir", "iz", "yir", "predewser"],
@@ -194,7 +189,6 @@ var flags: Dictionary = {}
 		]
 	},
 
-	# --- CONFUSED NODES ---
 	"Teve_Confused": {
 		"speaker": "EOIN",
 		"portrait": "guide",
@@ -231,7 +225,6 @@ var flags: Dictionary = {}
 func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -> String:
 	match target_node:
 		"route_help_topic":
-			# Swap "start" so all future visits open on the repeat-visit prompt
 			dialogue_tree["start"] = dialogue_tree["repeat_start"]
 			
 			if submitted_words in [["neberz"], ["yir", "neberz"], ["etek"], ["yir", "etek"]]:

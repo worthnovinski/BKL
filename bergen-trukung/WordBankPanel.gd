@@ -11,13 +11,11 @@ func populate(known_words: Dictionary, unknown_words: Dictionary) -> void:
 	_populate_zone(unknown_zone, unknown_words)
 
 func _populate_zone(zone: HFlowContainer, words: Dictionary) -> void:
-	# 1. Extract keys and sort alphabetically by display text (case-insensitive)
 	var sorted_ids := words.keys()
 	sorted_ids.sort_custom(func(a: String, b: String) -> bool:
 		return str(words[a]).naturalnocasecmp_to(str(words[b])) < 0
 	)
 	
-	# 2. Instantiate in sorted order
 	for word_id in sorted_ids:
 		var chip := word_chip_scene.instantiate()
 		zone.add_child(chip)
@@ -27,7 +25,6 @@ func return_chip(chip: Control) -> void:
 	if chip.get_parent():
 		chip.get_parent().remove_child(chip)
 	
-	# Return the chip to whichever zone originally owned it
 	var target_zone: HFlowContainer = chip.origin_container if chip.origin_container else known_zone
 	target_zone.add_child(chip)
 	sort_zone(target_zone)
