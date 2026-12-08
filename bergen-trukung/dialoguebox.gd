@@ -7,8 +7,10 @@ signal dialogue_finished
 @export var guide_portrait: Texture2D
 #@export var teve_portrait: Texture2D
 @export var sentence_builder: Control
+@export var orthography_ui: CanvasLayer
 
 @onready var dialogue_panel: NinePatchRect = $NinePatchRect
+@onready var portrait_panel: NinePatchRect = $NinePatchRect2
 @onready var name_label: Label = $NinePatchRect/NameLabel
 @onready var portrait_rect: TextureRect = $NinePatchRect/Portrait
 @onready var dialogue_text: RichTextLabel = $NinePatchRect/DialogueText
@@ -26,6 +28,7 @@ func _ready() -> void:
 	show() 
 	dialogue_panel.hide()
 	hover_tooltip.hide()
+	portrait_panel.hide()
 	
 	dialogue_text.meta_hover_started.connect(_on_word_hover_started)
 	dialogue_text.meta_hover_ended.connect(_on_word_hover_ended)
@@ -37,6 +40,8 @@ func _ready() -> void:
 		sentence_builder.statement_submitted.connect(_on_statement_submitted)
 	if sound_decoder != null:
 		sound_decoder.hide()
+	if orthography_ui != null:
+		orthography_ui.hide()
 
 
 func _process(_delta: float) -> void:
@@ -63,8 +68,11 @@ func _format_hoverable_text(text: String) -> String:
 
 func start_dialogue(npc: NPC) -> void:
 	current_npc = npc
+	if current_npc.has_method("refresh_vault_state"):
+		current_npc.refresh_vault_state()
 	current_tree = npc.dialogue_tree
 	dialogue_panel.show()
+	portrait_panel.show()
 	_show_node("start")
 
 
@@ -80,7 +88,10 @@ func _show_node(node_id: String) -> void:
 		Lexicon.unlock_rule(rule_id)
 
 	for flag_name in node_data.get("set_flags", []):
-		current_npc.flags[flag_name] = true
+		if current_npc.has_method("set_flag"):
+			current_npc.set_flag(flag_name)
+		else:
+			current_npc.flags[flag_name] = true
 
 	name_label.text = node_data.get("speaker", current_npc.npc_name)
 	
@@ -108,6 +119,9 @@ func _show_node(node_id: String) -> void:
 			var req: String = choice.get("requires_flag", "")
 			if req != "" and not current_npc.flags.get(req, false):
 				continue
+			var hide_req: String = choice.get("hide_if_flag", "")
+			if hide_req != "" and current_npc.flags.get(hide_req, false):
+				continue
 			_add_choice_button(choice)
 
 
@@ -123,8 +137,46 @@ func _handle_choice(choice: Dictionary) -> void:
 	var action: String = choice.get("action", "")
 	if action == "build_statement":
 		_open_sentence_builder(choice)
+	elif action == "name_word":
+		_open_word_naming_box(choice)
 	else:
 		_show_node(choice.get("next", ""))
+
+
+func _open_word_naming_box(choice: Dictionary) -> void:
+	for child in choices_container.get_children():
+		child.queue_free()
+
+	if orthography_ui != null:
+		orthography_ui.show()
+
+	var row := HBoxContainer.new()
+	choices_container.add_child(row)
+
+	var line_edit := LineEdit.new()
+	line_edit.placeholder_text = "Enter name (< 16 letters)..."
+	line_edit.max_length = 15
+	line_edit.custom_minimum_size.x = 220
+	row.add_child(line_edit)
+
+	var submit_btn := Button.new()
+	submit_btn.text = "Submit"
+	row.add_child(submit_btn)
+
+	var submit_fn := func():
+		var coined := line_edit.text.strip_edges().to_lower()
+		if coined == "":
+			return
+		if orthography_ui != null:
+			orthography_ui.hide()
+		var definition: String = choice.get("definition", "peas")
+		Lexicon.master_dictionary[coined] = definition
+		Lexicon.learn_word(coined)
+		_show_node(choice.get("next", ""))
+
+	submit_btn.pressed.connect(submit_fn)
+	line_edit.text_submitted.connect(func(_new_text: String): submit_fn.call())
+	line_edit.grab_focus()
 
 
 func _open_sentence_builder(choice: Dictionary) -> void:
@@ -186,7 +238,10 @@ func close_dialogue() -> void:
 	active_builder_choice = {}
 	if sentence_builder != null:
 		sentence_builder.hide()
+	if orthography_ui != null:
+		orthography_ui.hide()
 	dialogue_panel.hide() 
+	portrait_panel.hide()
 	hover_tooltip.hide()
 	dialogue_finished.emit()
 

@@ -49,7 +49,6 @@ func _ready() -> void:
 	}
 
 
-## Call this right before dialogue_box.start_dialogue(self) (or override your interact method)
 func refresh_vault_state() -> void:
 	if _has_unlocked_weapons():
 		dialogue_tree["start"] = dialogue_tree["weapons_available"]
@@ -65,7 +64,6 @@ func _has_unlocked_weapons() -> bool:
 func _find_maik() -> NPC:
 	if maik_npc != null:
 		return maik_npc
-	# Automatically locate Maik if he is in the current scene tree
 	for node in get_tree().root.find_children("*", "Maik", true, false):
 		if node is NPC:
 			maik_npc = node

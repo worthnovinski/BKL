@@ -42,7 +42,7 @@ var flags: Dictionary = {}
 		]
 	},
 	"Nodded": {
-		"text": "Ai dew nawt no wir yew er frem, bet ai kin til yir nawt frem hir, bet yul hev tew tret mi thet our tikimp izint, or wozint, olweyz laik this. Mether necher hez nawt bin kaind, end our neberz letli hevent bin ither, swewpin in tew etek es et our loest mont. ",
+		"text": "Ai dew nawt no wir yew er frem, bet ai kin til yir nawt frem hir, bet yul hev tew tret mi thet our tikimp izint, or wozint, ulwiz laik this. Mether necher hez nawt bin kaind, end our neberz letli hevent bin ither, swewpin in tew etek es et our loest mont. ",
 		"choices": [
 			{ "label": "Continue", "next": "How_Help" }
 		]

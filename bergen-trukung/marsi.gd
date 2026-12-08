@@ -3,44 +3,26 @@ extends NPC
 
 
 func _ready() -> void:
-	npc_name = "Old Lady"
+	npc_name = "Marsi"
+	_build_tree()
+
+
+func refresh_vault_state() -> void:
+	for node in get_tree().root.find_children("*", "StaticBody2D", true, false):
+		if node is Jin and node.flags.get("knows_marsi", false):
+			flags["knows_marsi"] = true
+			break
+
+
+func _build_tree() -> void:
 	dialogue_tree = {
 		"start": {
-			"text": "Hi!",
+			"text": "Hullo!",
 			"choices": [
 				{
 					"label": "[Construct a statement]",
 					"action": "build_statement",
-					"expected": [
-						["hi"],
-						["helo"],
-						["or", "yew", "marsi"],
-						["jin", "tol", "mi", "yew", "plint", "theangz"],
-						["jin", "tol", "mi", "yew", "plint"],
-						["jin", "tol", "mi", "yew", "gro", "theangz"],
-						["jin", "tol", "mi", "yew", "gro"],
-						["tha", "predewser", "tol", "mi", "yew", "gro", "theangz"],
-						["tha", "predewser", "tol", "mi", "yew", "gro"],
-						["predewser", "tol", "mi", "yew", "gro", "theangz"],
-						["predewser", "tol", "mi", "yew", "gro"],
-						["tha", "predewser", "tol", "mi", "yew", "plint", "theangz"],
-						["tha", "predewser", "tol", "mi", "yew", "plint"],
-						["predewser", "tol", "mi", "yew", "plint", "theangz"],
-						["predewser", "tol", "mi", "yew", "plint"],
-						["dew", "yew", "plint", "theangz"],
-						["dew", "yew", "plint"],
-						["yew", "plint", "theangz"],
-						["yew", "plint"],
-						["dew", "yew", "gro", "theangz"],
-						["dew", "yew", "gro"],
-						["yew", "gro", "theangz"],
-						["yew", "gro"],
-						["wut", "or", "bebisnaks", "laik"],
-						["wut", "or", "bebisnaks"],
-						["wut", "dew", "bebisnaks", "look", "laik"],
-						["kin", "ai", "hev", "sum"],
-						["kin", "ai", "hev"]
-					],
+					"expected": _get_all_start_statements(),
 					"next_on_success": "route_main",
 					"next_on_fail": "Marsi_Confused"
 				},
@@ -110,20 +92,35 @@ func _ready() -> void:
 			]
 		},
 
+		"Ask_Name_Reply": {
+			"text": "Aim Marsi! End yew?",
+			"set_flags": ["knows_marsi"],
+			"choices": [
+				{ "label": "Say “Arthur”", "next": "Nice_To_Meet" }
+			]
+		},
+		"Nice_To_Meet": {
+			"text": "Nais tew michew, Arthur!",
+			"choices": [
+				{ "label": "Continue", "next": "start" }
+			]
+		},
+
+		"What_Are_You_Reply": {
+			"text": "Aim Marsi! Ai just tend tew mi kidz end mi litl gardun.",
+			"set_flags": ["knows_marsi"],
+			"choices": [
+				{ "label": "Continue", "next": "start" }
+			]
+		},
+
 		"Garden_Reply": {
 			"text": "Ai dew gro theangz, tho aim no farmir or predewser laik Jin. Mi gardun duzent hev potitos or corn, si tew smawl.",
 			"choices": [
 				{
 					"label": "[Construct a statement]",
 					"action": "build_statement",
-					"expected": [
-						["wut", "duz", "it", "gro"],
-						["wut", "duz", "gro"],
-						["wut", "dew", "yew", "gro"],
-						["wut", "dew", "yew", "plint"],
-						["wut", "duz", "it", "plint"],
-						["wut", "duz", "plint"]
-					],
+					"expected": _get_what_grows_statements(),
 					"next_on_success": "Bebisnaks_Reply",
 					"next_on_fail": "Marsi_Confused"
 				},
@@ -139,7 +136,7 @@ func _ready() -> void:
 		},
 
 		"Describe_Bebisnaks": {
-			"text": "Thay or not big end lumpi laik potitos, nor thin end laird laik corn. Thay or e bit laik tha parts of e kawb, bet roundir. Thay or not thet culir ither.",
+			"text": "Thay or not big end lumpi laik potitos, nor nero end laird laik corn. Thay or e bit laik tha parts of e kawb, bet mur round. Thay or not thet culir ither.",
 			"choices": [
 				{
 					"label": "[Construct a statement]",
@@ -186,6 +183,7 @@ func _ready() -> void:
 			"speaker": "EOIN",
 			"portrait": "guide",
 			"log_lexicon": false,
+			"set_flags": ["knows_about_peas"],
 			"text": "That sounds about right! Peas enrich soil, so they might be able to fix their harvest problem by alternating planting peas and their other major crops! You should tell Jin this.",
 			"choices": []
 		},
@@ -212,6 +210,7 @@ func _ready() -> void:
 			"speaker": "EOIN",
 			"portrait": "guide",
 			"log_lexicon": false,
+			"set_flags": ["knows_about_peas", "has_peas"],
 			"text": "These look like peas! Peas enrich soil, so they might be able to fix their harvest problem by alternating planting peas and their other major crops! You should tell Jin this.",
 			"choices": []
 		}
@@ -221,47 +220,77 @@ func _ready() -> void:
 func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -> String:
 	match target_node:
 		"route_main":
-			if submitted_words in [["hi"], ["helo"]]:
+			if submitted_words in [["hi"], ["helo"], ["hello"], ["nais", "tew", "michew"], ["hi", "nais", "tew", "michew"]]:
 				return "Starter_Hi"
-			elif submitted_words == ["or", "yew", "marsi"]:
+			elif submitted_words in [["or", "yew", "marsi"], ["marsi"]]:
 				return "Starter_Are_You_Marsi"
+			elif submitted_words in [
+				["wochi", "kall", "yirsel"], ["wochih", "kall", "yirsel"],
+				["wochih", "kall", "yirselh"], ["wochi", "kall", "yirselh"],
+				["wut", "iz", "yur", "naim"], ["wut", "iz", "yer", "naim"]
+			]:
+				return "Ask_Name_Reply"
+			elif submitted_words in [
+				["wut", "or", "yew"], ["wut", "dew", "yew", "dew"], ["wut", "dew", "yew", "dew", "hir"]
+			]:
+				return "What_Are_You_Reply"
 
 			if flags.get("knows_marsi", false):
-				if submitted_words in [
-					["jin", "tol", "mi", "yew", "plint", "theangz"],
-					["jin", "tol", "mi", "yew", "plint"],
-					["jin", "tol", "mi", "yew", "gro", "theangz"],
-					["jin", "tol", "mi", "yew", "gro"],
-					["tha", "predewser", "tol", "mi", "yew", "gro", "theangz"],
-					["tha", "predewser", "tol", "mi", "yew", "gro"],
-					["predewser", "tol", "mi", "yew", "gro", "theangz"],
-					["predewser", "tol", "mi", "yew", "gro"],
-					["tha", "predewser", "tol", "mi", "yew", "plint", "theangz"],
-					["tha", "predewser", "tol", "mi", "yew", "plint"],
-					["predewser", "tol", "mi", "yew", "plint", "theangz"],
-					["predewser", "tol", "mi", "yew", "plint"],
-					["dew", "yew", "plint", "theangz"],
-					["dew", "yew", "plint"],
-					["yew", "plint", "theangz"],
-					["yew", "plint"],
-					["dew", "yew", "gro", "theangz"],
-					["dew", "yew", "gro"],
-					["yew", "gro", "theangz"],
-					["yew", "gro"]
-				]:
+				if submitted_words in _get_garden_statements() or submitted_words in _get_what_grows_statements():
 					return "Garden_Reply"
 
 			if flags.get("knows_bebisnaks", false):
-				if submitted_words in [
-					["wut", "or", "bebisnaks", "laik"],
-					["wut", "or", "bebisnaks"],
-					["wut", "dew", "bebisnaks", "look", "laik"]
-				]:
+				if submitted_words in _get_bebisnaks_describe_statements():
 					return "Describe_Bebisnaks"
-				elif submitted_words in [
-					["kin", "ai", "hev", "sum"],
-					["kin", "ai", "hev"]
-				]:
+				elif submitted_words in [["kin", "ai", "hev", "sum"], ["kin", "ai", "hev"]]:
 					return "Have_What"
 
 	return "Marsi_Confused"
+
+
+func _get_all_start_statements() -> Array:
+	var list: Array = [
+		["hi"], ["helo"], ["hello"], ["nais", "tew", "michew"], ["hi", "nais", "tew", "michew"],
+		["or", "yew", "marsi"], ["marsi"],
+		["wochi", "kall", "yirsel"], ["wochih", "kall", "yirsel"],
+		["wochih", "kall", "yirselh"], ["wochi", "kall", "yirselh"],
+		["wut", "iz", "yur", "naim"], ["wut", "iz", "yer", "naim"],
+		["wut", "or", "yew"], ["wut", "dew", "yew", "dew"], ["wut", "dew", "yew", "dew", "hir"],
+		["kin", "ai", "hev", "sum"], ["kin", "ai", "hev"]
+	]
+	list.append_array(_get_garden_statements())
+	list.append_array(_get_what_grows_statements())
+	list.append_array(_get_bebisnaks_describe_statements())
+	return list
+
+
+func _get_garden_statements() -> Array:
+	return [
+		["jin", "tol", "mi", "yew", "plint", "theangz"], ["jin", "tol", "mi", "yew", "plint"],
+		["jin", "tol", "mi", "yew", "gro", "theangz"], ["jin", "tol", "mi", "yew", "gro"],
+		["tha", "predewser", "tol", "mi", "yew", "gro", "theangz"], ["tha", "predewser", "tol", "mi", "yew", "gro"],
+		["predewser", "tol", "mi", "yew", "gro", "theangz"], ["predewser", "tol", "mi", "yew", "gro"],
+		["tha", "predewser", "tol", "mi", "yew", "plint", "theangz"], ["tha", "predewser", "tol", "mi", "yew", "plint"],
+		["predewser", "tol", "mi", "yew", "plint", "theangz"], ["predewser", "tol", "mi", "yew", "plint"],
+		["dew", "yew", "plint", "theangz"], ["dew", "yew", "plint"],
+		["yew", "plint", "theangz"], ["yew", "plint"],
+		["dew", "yew", "gro", "theangz"], ["dew", "yew", "gro"],
+		["yew", "gro", "theangz"], ["yew", "gro"]
+	]
+
+
+func _get_what_grows_statements() -> Array:
+	return [
+		["wut", "duz", "it", "gro"], ["wut", "duz", "gro"],
+		["wut", "dew", "yew", "gro"], ["wut", "dew", "yew", "gro", "theangz"],
+		["wut", "dew", "yew", "plint"], ["wut", "dew", "yew", "plint", "theangz"],
+		["wut", "duz", "it", "plint"], ["wut", "duz", "plint"]
+	]
+
+
+func _get_bebisnaks_describe_statements() -> Array:
+	return [
+		["wut", "or", "bebisnaks", "laik"],
+		["wut", "or", "bebisnaks"],
+		["wut", "dew", "bebisnaks", "look", "laik"]
+	]

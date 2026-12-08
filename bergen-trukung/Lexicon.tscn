@@ -3,32 +3,27 @@
 [ext_resource type="Script" uid="uid://1cyu6aoptmgy" path="res://Lexicon_ui.gd" id="1_e8fi2"]
 [ext_resource type="Texture2D" uid="uid://qa37ogwq0mb6" path="res://NineSlice/dialog_dark_48x48.png" id="2_oajst"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qvi2e"]
-content_margin_left = 25.0
-content_margin_top = 25.0
-texture = ExtResource("2_oajst")
-
 [node name="CanvasLayer" type="CanvasLayer" unique_id=869645673]
 script = ExtResource("1_e8fi2")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=251579418]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1545447282]
 texture_filter = 1
-anchors_preset = -1
-anchor_left = 0.034
-anchor_top = 0.059000004
-anchor_right = 0.24000001
-anchor_bottom = 0.42200002
-offset_left = -39.168003
-offset_top = -38.232002
-offset_right = 1.519989
-offset_bottom = -68.456024
-theme_override_styles/panel = SubResource("StyleBoxTexture_qvi2e")
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -90.0
+offset_right = 248.0
+offset_bottom = 90.0
+grow_vertical = 2
+texture = ExtResource("2_oajst")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer" unique_id=532976339]
+[node name="ScrollContainer" type="ScrollContainer" parent="NinePatchRect" unique_id=532976339]
 custom_minimum_size = Vector2(300, 300)
-layout_mode = 2
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 300.0
 
-[node name="WordList" type="VBoxContainer" parent="PanelContainer/ScrollContainer" unique_id=1230624954]
+[node name="WordList" type="VBoxContainer" parent="NinePatchRect/ScrollContainer" unique_id=1230624954]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

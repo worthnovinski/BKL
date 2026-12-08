@@ -42,7 +42,7 @@ var master_dictionary: Dictionary = {
 	"tikimp" : "settlement",
 	"izint" : "isn't",
 	"wozint" : "wasn't",
-	"olweyz" : "always",
+	"ulwiz" : "always",
 	"this" : "this",
 	"mether" : "mother",
 	"necher" : "nature",
@@ -77,7 +77,31 @@ var master_dictionary: Dictionary = {
 	"wut" : "what",
 	"ground" : "ground",
 	"givin" : "given",
-	"hil" : "help"
+	"hil" : "help",
+	"thi" : "they",
+	"ded" : "dad",
+	"sheaz" : "she has",
+	"plint" : "plant",
+	"plintin" : "planting",
+	"thear" : "they are",
+	"thir" : "there",
+	"intrutin" : "interesting",
+	"sumtheang" : "something",
+	"ez" : "as",
+	"thiz" : "these",
+	"so" : "so",
+	"good" : "good",
+	"hop" : "hope",
+	"hilt" : "helped",
+	"O" : "oh",
+	"nou" : "now",
+	"mur" : "more",
+	"nero" : "narrow",
+	"hou" : "how",
+	"jin" : "The Predewser of the village",
+	"them" : "them"
+	
+	
 	
 	
 }
@@ -132,7 +156,25 @@ var known_words: Dictionary = {
 	"this" : true,
 	"wood" : true,
 	"wut" : true,
-	"givin" : true
+	"givin" : true,
+	"ulwiz" : true,
+	"sheaz" : true,
+	"plintin" : true,
+	"sumtheang" : true,
+	"ez" : true,
+	"so" : true,
+	"good" : true,
+	"hop" : true,
+	"hilt" : true,
+	"O" : true,
+	"nou" : true,
+	"mur" : true,
+	"narrow" : true,
+	"hou" : true,
+	"yewt" : true,
+	"them" : true
+	
+	
 	
 
 	
@@ -176,7 +218,7 @@ signal rules_updated
 
 var all_rules: Dictionary = {
 	"drop_s_before_t": {
-		"name": "Initial s-drop before t",
+		"name": "s-drop before t",
 		"description": "s is dropped before t (st -> t, e.g., Tiv -> Steve)"
 	},
 	"ee_to_i": {
@@ -187,13 +229,17 @@ var all_rules: Dictionary = {
 		"name": "Final consonant drop after l",
 		"description": "Consonants following an l are drop, self -> sel"
 	},
-	"ay_to_i": {
-		"name": "Vowel shift: 'ay' -> 'i'",
-		"description": "The 'ay' sound (as in say) shifted toward 'i' (as in sit)"
+	"ay_to_e": {
+		"name": "Vowel shift: 'ay' -> 'e', or 'i' before n" ,
+		"description": "The 'ay' sound (as in say) shifted toward 'e' (as in set)"
 	},
 	"uh_to_e": {
 		"name": "Vowel shift: 'uh' -> 'e'",
-		"description": "The 'uh' sound, or schwa (as in sun) shifted toward 'e' (as in when)"
+		"description": "The 'uh' sound, or schwa (as in mutt) shifted toward 'e' (as in met)"
+	},
+	"ah_to_e": {
+		"name": "Vowel shift: 'ah' -> 'e'",
+		"description": "The 'ah' sound (as in apple) shifted toward 'e' (as in met)"
 	},
 	
 }
@@ -219,7 +265,7 @@ func get_word_banks() -> Dictionary:
 var etymology_data: Dictionary = {
 	"trinjir": {
 		"english": "stranger",
-		"rules": ["drop_s_before_t", "ay_to_i"],
+		"rules": ["drop_s_before_t", "ay_to_e"],
 		"hint": "Starts with 'tr-' where English often has 'str-'."
 	},
 	
@@ -248,16 +294,20 @@ var etymology_data: Dictionary = {
 		"rules": ["ee_to_i"]
 	},
 	"yirsel": {
-		"english": "meet you",
+		"english": "yourself",
 		"rules": ["drop_consonant_after_l"]
 	},
 	"hi": {
 		"english": "hey",
-		"rules": ["ay_to_i"]
+		"rules": ["ay_to_e"]
 	},
 	"shir": {
 		"english": "share",
-		"rules": ["ay_to_i"]
+		"rules": ["ay_to_e"]
+	},
+	"ulwiz": {
+		"english": "always",
+		"rules": ["ay_to_e"]
 	},
 	"es": {
 		"english": "us",
@@ -272,13 +322,43 @@ var etymology_data: Dictionary = {
 		"rules": ["uh_to_e"]
 	},
 	"it": {
-		"english": "of",
+		"english": "east",
 		"rules": ["ee_to_i", "drop_s_before_t"]
 	},
 	"tandz": {
 		"english": "stands",
 		"rules": ["drop_s_before_t"]
 	},
+	"letli":{
+		"english": "lately",
+		"rules": ["ay_to_e","ee_to_i"]
+		
+	},
+	"etek":{
+		"english": "attack",
+		"rules": ["uh_to_e", "ah_to_e"]
+		
+	},
+	"hevent":{
+		"english": "haven't",
+		"rules": ["ah_to_e"]
+		
+	},
+	"intrutin":{
+		"english": "interesting",
+		"rules": ["drop_s_before_t"]
+		
+	},
+	"thiz":{
+		"english": "these",
+		"rules": ["ee_to_i"]
+		
+	},"yewt":{
+		"english": "used",
+		"rules": ["drop_s_before_t"]
+		
+	}
+	
 }
 
 func unlock_rule(rule_id: String) -> void:
@@ -322,16 +402,20 @@ func try_decode_word(word: String, selected_rules: Array[String]) -> Dictionary:
 
 func _generate_partial_preview(word: String, selected_rules: Array[String]) -> String:
 	var temp := word
-	if selected_rules.has("drop_s_before_t") and temp.begins_with("t"):
-		temp = "st" + temp.substr(1)
+	if selected_rules.has("drop_s_before_t"):
+		temp = temp.replace("t", "st")
 	if selected_rules.has("ee_to_i"):
-		temp = temp.replace("i", "ee").replace("i", "ee")
+		temp = temp.replace("i", "ee")
 	if selected_rules.has("drop_consonant_after_l") and temp.ends_with("l"):
 		temp = temp + "f or " + temp + "p or " + temp + "t"
-	if selected_rules.has("ay_to_i"):
-		temp = temp.replace("i", "ay").replace("i", "ay")
+	if selected_rules.has("ay_to_e"):
+		temp = temp.replace("i", "ey")
 	if selected_rules.has("uh_to_e"):
-		temp = temp.replace("e", "u").replace("e", "u")
+		temp = temp.replace("e", "u")
+	if selected_rules.has("ah_to_e"):
+		temp = temp.replace("e", "a")
+		
+	
 
 	
 	return temp

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bktr78uufp0m6" path="res://jin.gd" id="1_4vpca"]
 [ext_resource type="Texture2D" uid="uid://blqdsem0dbh4g" path="res://assets copy/Sprites/npcs/herbalist/herbalist_idle_right_strip_2f.png" id="1_688tw"]
-[ext_resource type="Texture2D" uid="uid://cwc1nh72pkidt" path="res://Portraits/96x96_3x/herbalist_neutral.png" id="2_06x1g"]
+[ext_resource type="Texture2D" uid="uid://c42ld6p83urcf" path="res://Portraits/32x32/herbalist_neutral.png" id="2_06x1g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eh0kw"]
 size = Vector2(12, 18)

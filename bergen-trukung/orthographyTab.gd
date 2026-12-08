@@ -1,4 +1,4 @@
-extends NinePatchRect
+extends CanvasLayer
 
 
 func _ready() -> void:
