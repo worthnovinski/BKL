@@ -31,8 +31,8 @@ var master_dictionary: Dictionary = {
 	"bet" : "but",
 	"kin" : "can",
 	"til" : "tell",
-	"yir" : "you're",
-	"hir" : "here",
+	"yir" : "you're or your",
+	"hir" : "here or hear or hir",
 	"yewl" : "you'll",
 	"hev": "have",
 	"tret" : "trust",
@@ -99,7 +99,15 @@ var master_dictionary: Dictionary = {
 	"nero" : "narrow",
 	"hou" : "how",
 	"jin" : "The Predewser of the village",
-	"them" : "them"
+	"them" : "them",
+	"hew" : "who",
+	"marsi" : "An old woman who does her own personal gardening",
+	"gro" : "grow",
+	"bebisnaks" : "a plant marsi grows for her children",
+	"kid" : "kid",
+	"win" : "when or win",
+	"wuz" : "was",
+	"sum" : "some or sum",
 	
 	
 	
@@ -172,9 +180,14 @@ var known_words: Dictionary = {
 	"narrow" : true,
 	"hou" : true,
 	"yewt" : true,
-	"them" : true
-	
-	
+	"them" : true,
+	"hew" : true,
+	"gro" : true,
+	"bebisnaks" : true,
+	"kid" : true,
+	"win" : true,
+	"wuz" : true,
+	"sum" : true,
 	
 
 	

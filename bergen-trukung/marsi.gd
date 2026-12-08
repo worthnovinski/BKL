@@ -17,7 +17,7 @@ func refresh_vault_state() -> void:
 func _build_tree() -> void:
 	dialogue_tree = {
 		"start": {
-			"text": "Hullo!",
+			"text": "Hi!",
 			"choices": [
 				{
 					"label": "[Construct a statement]",

@@ -83,7 +83,7 @@ var flags: Dictionary = {}
 		"text": "With wut?",
 		"choices": [
 			{
-				"label": "Tell him how you plan to help them",
+				"label": "[Tell him what you plan to help them with]",
 				"action": "build_statement",
 				"expected": [
 					["ground"],

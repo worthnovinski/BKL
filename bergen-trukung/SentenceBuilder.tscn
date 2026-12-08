@@ -98,13 +98,14 @@ offset_left = 25.0
 offset_top = 53.0
 offset_right = 312.0
 offset_bottom = 460.0
-current_tab = 0
+current_tab = 2
 clip_tabs = false
 tab_0/title = "Known Words"
 tab_1/title = "Unknown"
 tab_2/title = " All"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="WordBankPanel/TabContainer" unique_id=988939904]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "Known Words"
@@ -131,7 +132,6 @@ size_flags_vertical = 3
 script = ExtResource("2_nwm7y")
 
 [node name="ScrollContainer3" type="ScrollContainer" parent="WordBankPanel/TabContainer" unique_id=500776788]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 metadata/_tab_name = " All"

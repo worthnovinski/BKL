@@ -8,20 +8,27 @@ script = ExtResource("1_e8fi2")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1545447282]
 texture_filter = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -90.0
-offset_right = 248.0
-offset_bottom = 90.0
+anchors_preset = -1
+anchor_top = 0.36100003
+anchor_right = 0.215
+anchor_bottom = 0.63900006
+offset_top = 0.07197571
+offset_right = 0.31999207
+offset_bottom = -0.072052
 grow_vertical = 2
 texture = ExtResource("2_oajst")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="NinePatchRect" unique_id=532976339]
-custom_minimum_size = Vector2(300, 300)
-layout_mode = 0
-offset_right = 300.0
-offset_bottom = 300.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.11400001
+anchor_top = 0.105000004
+anchor_right = 0.915
+anchor_bottom = 0.90900004
+offset_left = -8.272001
+offset_top = -3.9000015
+offset_right = 3.0800018
+offset_bottom = 3.3799896
 
 [node name="WordList" type="VBoxContainer" parent="NinePatchRect/ScrollContainer" unique_id=1230624954]
 unique_name_in_owner = true
