@@ -93,12 +93,12 @@ func _show_node(node_id: String) -> void:
 		else:
 			current_npc.flags[flag_name] = true
 
-	name_label.text = node_data.get("speaker", current_npc.npc_name)
 	var speaker_name: String = node_data.get("speaker", current_npc.npc_name)
 	name_label.text = speaker_name
+	
 	var is_tivan_line: bool = node_data.get("log_lexicon", true)
-	Lexicon.log_dialogue_line(speaker_name, raw_text, is_tivan_line)
-
+	if raw_text != "":
+		Lexicon.log_dialogue_line(speaker_name, raw_text, is_tivan_line)
 	
 	var portrait_key: String = node_data.get("portrait", "")
 	if portrait_key == "guide" and guide_portrait != null:
@@ -107,7 +107,7 @@ func _show_node(node_id: String) -> void:
 		portrait_rect.texture = current_npc.get_portrait(portrait_key)
 	portrait_rect.visible = portrait_rect.texture != null
 	
-	if node_data.get("log_lexicon", true):
+	if is_tivan_line:
 		Lexicon.record_sentence(raw_text)
 		dialogue_text.text = _format_hoverable_text(raw_text)
 	else:
@@ -139,20 +139,18 @@ func _add_choice_button(choice: Dictionary) -> void:
 
 
 func _handle_choice(choice: Dictionary) -> void:
-
-
-	
 	var action: String = choice.get("action", "")
+	var label_text: String = choice.get("label", "")
+	
+	if action == "" and label_text not in ["Continue", "Leave", "[Try again]"]:
+		Lexicon.log_dialogue_line("Arthur", label_text, false)
+
 	if action == "build_statement":
 		_open_sentence_builder(choice)
 	elif action == "name_word":
 		_open_word_naming_box(choice)
 	else:
 		_show_node(choice.get("next", ""))
-	
-	var label_text: String = choice.get("label", "")
-	if action == "" and label_text not in ["Continue", "Leave", "[Try again]"]:
-		Lexicon.log_dialogue_line("Arthur", label_text, false)
 
 
 func _open_word_naming_box(choice: Dictionary) -> void:
@@ -174,7 +172,7 @@ func _open_word_naming_box(choice: Dictionary) -> void:
 	var submit_btn := Button.new()
 	submit_btn.text = "Submit"
 	row.add_child(submit_btn)
-	
+
 	var submit_fn := func():
 		var coined := line_edit.text.strip_edges().to_lower()
 		if coined == "":
@@ -188,8 +186,8 @@ func _open_word_naming_box(choice: Dictionary) -> void:
 			Lexicon.coined_peas_word = coined
 		elif definition == "gun":
 			Lexicon.coined_guns_word = coined
+		Lexicon.log_dialogue_line("Arthur", coined, true)
 		_show_node(choice.get("next", ""))
-
 
 	submit_btn.pressed.connect(submit_fn)
 	line_edit.text_submitted.connect(func(_new_text: String): submit_fn.call())
@@ -213,6 +211,9 @@ func _open_sentence_builder(choice: Dictionary) -> void:
 func _on_statement_submitted(submitted_words: Array[String]) -> void:
 	choices_container.show()
 	
+	if not submitted_words.is_empty():
+		Lexicon.log_dialogue_line("Arthur", " ".join(submitted_words), true)
+	
 	var expected: Array = active_builder_choice.get("expected", [])
 	var is_valid := false
 	
@@ -234,10 +235,6 @@ func _on_statement_submitted(submitted_words: Array[String]) -> void:
 
 	active_builder_choice = {}
 	_show_node(next_node)
-	
-	if not submitted_words.is_empty():
-		Lexicon.log_dialogue_line("Arthur", " ".join(submitted_words), true)
-
 
 
 func _get_lexicon_words() -> Dictionary:
@@ -285,6 +282,9 @@ func _on_lexicon_updated() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		return
+
 	if event.is_action_pressed("decoder"):
 		if Lexicon.unlocked_rules.is_empty():
 			return

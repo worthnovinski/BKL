@@ -37,6 +37,22 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_log()
 		get_viewport().set_input_as_handled()
 
+func _input(event: InputEvent) -> void:
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		return
+
+	if event.is_action_pressed("decoder"):
+		if Lexicon.unlocked_rules.is_empty():
+			return
+		
+		if sound_decoder != null:
+			if sound_decoder.visible:
+				sound_decoder.hide()
+			else:
+				hover_tooltip.hide()
+				sound_decoder.open_decoder()
+		get_viewport().set_input_as_handled()
+
 
 func open_log() -> void:
 	_refresh_log()

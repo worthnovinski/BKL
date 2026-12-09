@@ -1,48 +1,100 @@
-class_name Era2Statue
+class_name CryosleepPod
 extends NPC
+
+@export_file("*.tscn") var next_era_scene: String = "res://ironAge.tscn"
+@export var weapons_vault: NPC
 
 
 func _ready() -> void:
-	npc_name = "Statue"
-	
-	match Lexicon.era1_outcome:
-		"harvest":
-			var evolved_peas := Lexicon.evolve_era_one_word(Lexicon.coined_peas_word)
-			dialogue_tree = {
-				"start": {
-					"speaker": "EOIN",
-					"portrait": "guide",
-					"log_lexicon": false,
-					"text": "While it’s not perfect, it’s clearly meant to be you. The iron statue holds an ear of corn in one hand and a pea in the other, it looks like a polished marble. The expression on its face is calm and warm. An inscription at the bottom reads:",
-					"choices": [
-						{ "label": "Read inscription", "next": "inscription" }
-					]
+	npc_name = "EOIN"
+	dialogue_tree = {
+		"start": {
+			"speaker": "EOIN",
+			"portrait": "guide",
+			"log_lexicon": false,
+			"text": "This is your cryosleep pod, you can use it to freeze yourself and go into the future, but right now you should speak to the people here, at least learn a little about their problems, even if you don’t solve them.",
+			"choices": []
+		},
+		"pod_unlocked": {
+			"speaker": "EOIN",
+			"portrait": "guide",
+			"log_lexicon": false,
+			"text": "Do you want to go into the future? Remember, this cannot be undone. Make sure you’ve done everything you want to do.",
+			"choices": [
+				{
+					"label": "Freeze yourself",
+					"next": "freeze_confirm"
 				},
-				"inscription": {
-					"speaker": "Inscription",
-					"log_lexicon": true,
-					"text": "Sinshooris oonth fet, e trevlir nend Arthir did vizit Big win twuz onli e smawl tikim. Hi taw es tew shinj our plins ish yir, tew naw tiar thu urth, ndu did inrodews es tew %s." % evolved_peas,
-					"choices": []
+				{
+					"label": "Stay a little longer",
+					"next": ""
 				}
-			}
-		"weapons":
-			var evolved_guns := Lexicon.evolve_era_one_word(Lexicon.coined_guns_word)
-			dialogue_tree = {
-				"start": {
-					"speaker": "EOIN",
-					"portrait": "guide",
-					"log_lexicon": false,
-					"text": "While it’s not perfect, it’s clearly meant to be you. The iron statue holds a sword in one hand and what seems to be a rough approximation of a gun in the other. The expression on its face is stern and cold. An inscription at the bottom reads:",
-					"choices": [
-						{ "label": "Read inscription", "next": "inscription" }
-					]
-				},
-				"inscription": {
-					"speaker": "Inscription",
-					"log_lexicon": true,
-					"text": "Sinshooris oonth fet, e trevlir nend Arthir did vizit Big win twuz onli e smawl tikim. Hi gaiv es %s dnu taw es hou tew yewz them. Witha bet wefunz tew evir bi maid, wi did kawnkir our inimiz." % evolved_guns,
-					"choices": []
+			]
+		},
+		"freeze_confirm": {
+			"speaker": "EOIN",
+			"portrait": "guide",
+			"log_lexicon": false,
+			"set_flags": ["entered_cryosleep"],
+			"text": "Initiating cryosleep sequence. See you in the next era, Arthur.",
+			"choices": [
+				{
+					"label": "Continue",
+					"next": "trigger_scene_change"
 				}
-			}
-		_:
-			queue_free()
+			]
+		},
+		"trigger_scene_change": {
+			"speaker": "EOIN",
+			"portrait": "guide",
+			"log_lexicon": false,
+			"text": "",
+			"choices": []
+		}
+	}
+
+
+func refresh_vault_state() -> void:
+	if _is_pod_unlocked():
+		dialogue_tree["start"] = dialogue_tree["pod_unlocked"]
+
+
+func set_flag(flag_name: String) -> void:
+	flags[flag_name] = true
+	if flag_name == "entered_cryosleep":
+		_record_era_outcome()
+		call_deferred("_go_to_next_era")
+
+
+func _record_era_outcome() -> void:
+	var solved_harvest := false
+	var gave_guns := false
+
+	for node in get_tree().root.find_children("*", "StaticBody2D", true, false):
+		if node is Jin and node.flags.get("solved_jin_quest", false):
+			solved_harvest = true
+		elif node is Maik and node.flags.get("gave_weapons_to_maik", false):
+			gave_guns = true
+
+	if gave_guns:
+		Lexicon.era1_outcome = "weapons"
+	elif solved_harvest:
+		Lexicon.era1_outcome = "harvest"
+	else:
+		Lexicon.era1_outcome = "none"
+
+
+func _go_to_next_era() -> void:
+	var dialogue_box := get_tree().root.find_child("DialogueBox", true, false)
+	if dialogue_box != null and dialogue_box.has_signal("dialogue_finished"):
+		await dialogue_box.dialogue_finished
+	get_tree().change_scene_to_file(next_era_scene)
+
+
+func _is_pod_unlocked() -> bool:
+	if flags.get("cryosleep_unlocked", false):
+		return true
+	for node in get_tree().root.find_children("*", "StaticBody2D", true, false):
+		if node is WeaponsVault and node.flags.get("cryosleep_unlocked", false):
+			return true
+	return false

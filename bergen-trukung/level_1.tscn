@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://n83aibn8eyhr" path="res://CryoSleepPod.tscn" id="17_lhbbi"]
 [ext_resource type="PackedScene" uid="uid://bod0u1etrdefd" path="res://log.tscn" id="18_gjkv5"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rka8t"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gjkv5"]
 texture = ExtResource("2_rka8t")
 1:0/0 = 0
 2:0/0 = 0
@@ -282,9 +282,9 @@ texture = ExtResource("2_rka8t")
 9:25/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ihfcg"]
-sources/0 = SubResource("TileSetAtlasSource_rka8t")
+sources/0 = SubResource("TileSetAtlasSource_gjkv5")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j7kpp"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_00ld1"]
 texture = ExtResource("6_5hph3")
 1:0/0 = 0
 2:0/0 = 0
@@ -696,7 +696,7 @@ texture = ExtResource("6_5hph3")
 16:24/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_f2okd"]
-sources/3 = SubResource("TileSetAtlasSource_j7kpp")
+sources/3 = SubResource("TileSetAtlasSource_00ld1")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bjebc"]
 texture = ExtResource("7_j7kpp")
@@ -3474,7 +3474,7 @@ size = Vector2(128, 115)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kvdor"]
 size = Vector2(64, 20)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_65or1"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3qmij"]
 texture = ExtResource("13_ggavl")
 0:0/0 = 0
 1:0/0 = 0
@@ -4077,9 +4077,9 @@ texture = ExtResource("13_ggavl")
 37:23/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_eh0kw"]
-sources/0 = SubResource("TileSetAtlasSource_65or1")
+sources/0 = SubResource("TileSetAtlasSource_3qmij")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lhbbi"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kb5eu"]
 texture = ExtResource("14_ubhxj")
 1:0/0 = 0
 2:0/0 = 0
@@ -4906,9 +4906,9 @@ texture = ExtResource("14_ubhxj")
 45:40/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_uarf0"]
-sources/0 = SubResource("TileSetAtlasSource_lhbbi")
+sources/0 = SubResource("TileSetAtlasSource_kb5eu")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gjkv5"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lfy8a"]
 texture = ExtResource("8_5rr72")
 1:0/0 = 0
 2:0/0 = 0
@@ -5793,7 +5793,7 @@ texture = ExtResource("8_5rr72")
 7:49/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_jas30"]
-sources/0 = SubResource("TileSetAtlasSource_gjkv5")
+sources/0 = SubResource("TileSetAtlasSource_lfy8a")
 
 [node name="Node2D" type="Node2D" unique_id=1489498739]
 
@@ -5814,7 +5814,6 @@ position = Vector2(-8, -30)
 
 [node name="CanvasLayer" parent="." unique_id=1605704785 instance=ExtResource("3_hn12h")]
 visible = false
-guide_portrait = null
 
 [node name="CanvasLayer2" parent="." unique_id=869645673 instance=ExtResource("4_ihfcg")]
 visible = false
