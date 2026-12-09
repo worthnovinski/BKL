@@ -230,7 +230,7 @@ func _build_tree() -> void:
 			"choices": []
 		},
 		"Where_Marsi_Reply": {
-			"text": "Tew tha wet end then tha south ev mi. Shi olweyz iz with hir kidz.",
+			"text": "Tew tha wet end then tha south ev mi.",
 			"choices": []
 		},
 

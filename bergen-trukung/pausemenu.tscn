@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://btq3u8k84mbuh"]
+
+[ext_resource type="Texture2D" uid="uid://qa37ogwq0mb6" path="res://NineSlice/dialog_dark_48x48.png" id="1_0mw5b"]
+[ext_resource type="Script" uid="uid://cl7rsuv0fs2io" path="res://pausemenu.gd" id="1_bs354"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eh0kw"]
+content_margin_left = 75.0
+content_margin_top = 45.0
+content_margin_right = 70.0
+content_margin_bottom = 44.0
+texture = ExtResource("1_0mw5b")
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1902086830]
+layer = 100
+script = ExtResource("1_bs354")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=501744524]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.08627451)
+
+[node name="CenterContainer" type="CenterContainer" parent="Dimmer" unique_id=970222055]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Dimmer/CenterContainer" unique_id=567697731]
+texture_filter = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_eh0kw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dimmer/CenterContainer/PanelContainer" unique_id=1246534393]
+layout_mode = 2
+
+[node name="Title Label" type="Label" parent="Dimmer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1721540100]
+layout_mode = 2
+text = "Paused!
+Controls: 
+Arrow keys to move
+Mouse to click on words and choice options, and scroll for text boxes
+E to talk/interact with things
+L to open the lexicon tab
+C to toggle the sound change applier tab
+O to toggle the Orthography tab
+H to toggle the Log tab
+Esc to close tabs and toggle pause when no tabs are open
+"
+
+[node name="ResumeButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1224024877]
+layout_mode = 2
+text = "Resume
+"
+
+[node name="RestartButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1934020379]
+layout_mode = 2
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="Dimmer/CenterContainer/PanelContainer/VBoxContainer" unique_id=786539399]
+layout_mode = 2
+text = "Exit"

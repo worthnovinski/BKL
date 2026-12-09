@@ -128,7 +128,7 @@ func _build_tree() -> void:
 			]
 		},
 		"Bebisnaks_Reply": {
-			"text": "Mai mether yut tew gro them, tho ai fergawt wut shi wood kall them. Ai kall them bebisnaks, bikez ai tarted tew gro them win mai firt kid wuz born.",
+			"text": "Mai mether yewt tew gro them, tho ai fergawt wut shi wood kall them. Ai kall them bebisnaks, bikez ai tarted tew gro them win mai firt kid wuz born.",
 			"set_flags": ["knows_bebisnaks"],
 			"choices": [
 				{ "label": "Continue", "next": "start" }

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bt8sminahebsf"]
 
 [ext_resource type="Texture2D" uid="uid://df38ngnjyejeh" path="res://Tilesets/Floors_Tiles.png" id="1_6k0m5"]
+[ext_resource type="Script" uid="uid://bdcwx82psjiig" path="res://SettlementWall.gd" id="2_fldss"]
 [ext_resource type="PackedScene" uid="uid://chdqhavrmql5f" path="res://WeaponsVault.tscn" id="2_ttydt"]
 [ext_resource type="Texture2D" uid="uid://bfce3bxmqmrv5" path="res://Tilesets/Wall_Tiles.png" id="3_rf5gh"]
 [ext_resource type="Texture2D" uid="uid://17bmvalwqoy3" path="res://Structures/Buildings/Interior/Interior_Props_01.png" id="4_buwwo"]
@@ -10,8 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://brqfr2t333jso" path="res://Tilesets/Dungeon_Tiles.png" id="8_nqrm5"]
 [ext_resource type="PackedScene" uid="uid://dbm12l13jx1n2" path="res://Statue.tscn" id="9_kotyq"]
 [ext_resource type="PackedScene" uid="uid://mptqqma881d7" path="res://Lexicon.tscn" id="10_0eptg"]
+[ext_resource type="Texture2D" uid="uid://la11o8q6vo01" path="res://Portraits/32x32/cfr2156961029faws3.png" id="10_vi8vq"]
 [ext_resource type="PackedScene" uid="uid://bod0u1etrdefd" path="res://log.tscn" id="11_vi8vq"]
 [ext_resource type="PackedScene" uid="uid://4coh0p8npl28" path="res://dialoguebox.tscn" id="12_8urc8"]
+[ext_resource type="PackedScene" uid="uid://btq3u8k84mbuh" path="res://pausemenu.tscn" id="14_8urc8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xbx4h"]
 texture = ExtResource("1_6k0m5")
@@ -3917,7 +3920,11 @@ shape = SubResource("RectangleShape2D_prk0r")
 position = Vector2(-112, -122)
 shape = SubResource("RectangleShape2D_nqrm5")
 
-[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1111596954]
+[node name="SettlementWall2" type="StaticBody2D" parent="StaticBody2D2" unique_id=1949531763]
+script = ExtResource("2_fldss")
+metadata/_custom_type_script = "uid://bdcwx82psjiig"
+
+[node name="SettlementWall" type="CollisionShape2D" parent="StaticBody2D2/SettlementWall2" unique_id=1111596954]
 position = Vector2(23.5, -56)
 shape = SubResource("RectangleShape2D_nqrm5")
 
@@ -3971,9 +3978,12 @@ tile_set = SubResource("TileSet_eh0kw")
 
 [node name="StaticBody2D" parent="." unique_id=518766603 instance=ExtResource("9_kotyq")]
 position = Vector2(-47, 34)
+default_portrait = ExtResource("10_vi8vq")
 
 [node name="CanvasLayer" parent="." unique_id=869645673 instance=ExtResource("10_0eptg")]
 
 [node name="CanvasLayer2" parent="." unique_id=1889157113 instance=ExtResource("11_vi8vq")]
 
 [node name="CanvasLayer3" parent="." unique_id=1605704785 instance=ExtResource("12_8urc8")]
+
+[node name="PauseMenu" parent="." unique_id=1902086830 instance=ExtResource("14_8urc8")]

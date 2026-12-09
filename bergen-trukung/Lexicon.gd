@@ -112,10 +112,10 @@ var master_dictionary: Dictionary = {
 	"mur" : "more",
 	"nero" : "narrow",
 	"hou" : "how",
-	"jin" : "The Predewser of the village",
+	"Jin" : "The Predewser of the village",
 	"them" : "them",
 	"hew" : "who",
-	"marsi" : "An old woman who does her own personal gardening",
+	"Marsi" : "An old woman who does her own personal gardening",
 	"gro" : "grow",
 	"bebisnaks" : "a plant marsi grows for her children",
 	"kid" : "kid",
@@ -127,6 +127,7 @@ var master_dictionary: Dictionary = {
 	"med" : "made",
 	"yewz" : "use",
 	"sho" : "show",
+	"tarted" : "started",
 	
 	
 	
@@ -397,6 +398,14 @@ var etymology_data: Dictionary = {
 	},"kin":{
 		"english": "can",
 		"rules": ["ay_to_e"]
+		
+	}, "et":{
+		"english": "at",
+		"rules": ["ah_to_e"]
+		
+	}, "tarted":{
+		"english": "started",
+		"rules": ["drop_s_before_t"]
 		
 	}, 
 	

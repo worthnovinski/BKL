@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://djaaweuld5yp1" path="res://OrthographyTab.tscn" id="16_65or1"]
 [ext_resource type="PackedScene" uid="uid://n83aibn8eyhr" path="res://CryoSleepPod.tscn" id="17_lhbbi"]
 [ext_resource type="PackedScene" uid="uid://bod0u1etrdefd" path="res://log.tscn" id="18_gjkv5"]
+[ext_resource type="PackedScene" uid="uid://btq3u8k84mbuh" path="res://pausemenu.tscn" id="19_00ld1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gjkv5"]
 texture = ExtResource("2_rka8t")
@@ -5960,3 +5961,5 @@ visible = false
 [node name="CanvasLayer4" parent="." unique_id=1889157113 instance=ExtResource("18_gjkv5")]
 
 [node name="CanvasLayer5" parent="." unique_id=153584267 instance=ExtResource("18_gjkv5")]
+
+[node name="PauseMenu" parent="." unique_id=1902086830 instance=ExtResource("19_00ld1")]
