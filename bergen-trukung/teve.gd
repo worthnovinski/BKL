@@ -124,7 +124,6 @@ var flags: Dictionary = {}
 					["wir", "iz", "tha", "faitgaid"],
 					["wir", "iz", "faitgaid"],
 					["wir", "iz", "yir", "faitgaid"],
-					# Or bring up the other problem (ground/necher or neberz/etek)
 					["ground"],
 					["necher"],
 					["mether", "necher"],
@@ -132,7 +131,115 @@ var flags: Dictionary = {}
 					["neberz"],
 					["yir", "neberz"],
 					["etek"],
-					["yir", "etek"]
+					["yir", "etek"],
+					["wir", "or", "yir", "neberz", "from"],
+					["wir", "or", "yir", "neberz", "frem"],
+					["wir", "or", "yu", "frehm"],
+					["wir", "or", "yu", "frem"],
+					["wir", "or", "yu", "from"],
+					["wir", "or", "yew", "frehm"],
+					["wir", "or", "yew", "frem"],
+					["wir", "or", "yew", "from"],
+					["mehther", "necher"],
+					["wochi", "dew"],
+					["wochih", "dew"],
+					["wut", "dew", "yew", "dew"],
+					["wir", "tikimp"],
+					["wir", "es", "tikimp"],
+					["wir", "iz", "tikimp"],
+					["wir", "yir", "tikimp"],
+					["wir", "es", "yir", "tikimp"],
+					["wir", "iz", "yir", "tikimp"],
+					["wir", "tikimp", "et"],
+					["wir", "es", "tikimp", "et"],
+					["wir", "iz", "tikimp", "et"],
+					["wir", "yir", "tikimp", "et"],
+					["wir", "es", "yir", "tikimp", "et"],
+					["wir", "iz", "yir", "tikimp", "et"],
+					["wut", "tikimp"],
+					["wut", "es", "tikimp"],
+					["wut", "iz", "tikimp"],
+					["wut", "yir", "tikimp"],
+					["wut", "es", "yir", "tikimp"],
+					["wut", "iz", "yir", "tikimp"],
+					["wir", "mehther", "necher"],
+					["wir", "mether", "necher"],
+					["wir", "es", "mehther", "necher"],
+					["wir", "iz", "mehther", "necher"],
+					["wir", "es", "mether", "necher"],
+					["wir", "iz", "mether", "necher"],
+					["wir", "mehther", "necher", "et"],
+					["wir", "mether", "necher", "et"],
+					["wir", "es", "mehther", "necher", "et"],
+					["wir", "iz", "mehther", "necher", "et"],
+					["wir", "es", "mether", "necher", "et"],
+					["wir", "iz", "mether", "necher", "et"],
+					["wir", "faitgait"],
+					["wir", "faitgaid"],
+					["wir", "es", "faitgait"],
+					["wir", "es", "faitgaid"],
+					["wir", "iz", "faitgait"],
+					["wir", "yir", "faitgait"],
+					["wir", "es", "yir", "faitgait"],
+					["wir", "es", "yir", "faitgaid"],
+					["wir", "iz", "yir", "faitgait"],
+					["wir", "faitgait", "et"],
+					["wir", "faitgaid", "et"],
+					["wir", "es", "faitgait", "et"],
+					["wir", "es", "faitgaid", "et"],
+					["wir", "iz", "faitgait", "et"],
+					["wir", "iz", "faitgaid", "et"],
+					["wir", "yir", "faitgait", "et"],
+					["wir", "yir", "faitgaid", "et"],
+					["wir", "es", "yir", "faitgait", "et"],
+					["wir", "es", "yir", "faitgaid", "et"],
+					["wir", "iz", "yir", "faitgait", "et"],
+					["wir", "iz", "yir", "faitgaid", "et"],
+					["wir", "predusser"],
+					["wir", "predewser"],
+					["wir", "es", "predusser"],
+					["wir", "es", "predewser"],
+					["wir", "iz", "predusser"],
+					["wir", "yir", "predusser"],
+					["wir", "es", "yir", "predusser"],
+					["wir", "es", "yir", "predewser"],
+					["wir", "iz", "yir", "predusser"],
+					["wir", "predusser", "et"],
+					["wir", "predewser", "et"],
+					["wir", "es", "predusser", "et"],
+					["wir", "es", "predewser", "et"],
+					["wir", "iz", "predusser", "et"],
+					["wir", "iz", "predewser", "et"],
+					["wir", "yir", "predusser", "et"],
+					["wir", "yir", "predewser", "et"],
+					["wir", "es", "yir", "predusser", "et"],
+					["wir", "es", "yir", "predewser", "et"],
+					["wir", "iz", "yir", "predusser", "et"],
+					["wir", "iz", "yir", "predewser", "et"],
+					["wut", "faitgait"],
+					["wut", "faitgaid"],
+					["wut", "es", "faitgait"],
+					["wut", "es", "faitgaid"],
+					["wut", "iz", "faitgait"],
+					["wut", "iz", "faitgaid"],
+					["wut", "e", "faitgait"],
+					["wut", "e", "faitgaid"],
+					["wut", "es", "e", "faitgait"],
+					["wut", "es", "e", "faitgaid"],
+					["wut", "iz", "e", "faitgait"],
+					["wut", "iz", "e", "faitgaid"],
+					["wut", "predusser"],
+					["wut", "predewser"],
+					["wut", "es", "predusser"],
+					["wut", "es", "predewser"],
+					["wut", "iz", "predusser"],
+					["wut", "iz", "predewser"],
+					["wut", "e", "predusser"],
+					["wut", "e", "predewser"],
+					["wut", "es", "e", "predusser"],
+					["wut", "es", "e", "predewser"],
+					["wut", "iz", "e", "predusser"],
+					["wut", "iz", "e", "predewser"]
 				],
 				"next_on_success": "route_repeat_question",
 				"next_on_fail": "Teve_Confused_Repeat"
@@ -142,19 +249,73 @@ var flags: Dictionary = {}
 				"next": ""
 			}
 		]
+	},	"Where_Neighbors_From_Reply": {
+		"text": "Ai dew nawt no thet ine betir thin ai no wair wi or frem fawr inuf bek",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
 	},
-	"Where_Predewser_Reply": {
-		"text": "Our predewser iz Jin, shi tandz tew tha wet ev Maik.",
+	"Where_You_From_Reply": {
+		"text": "Aim from Big, this veri tikimp!",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
+	},
+	"Mother_Nature_Reply": {
+		"text": "Wut ubout hir?",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
+	},
+	"What_You_Do_Reply": {
+		"text": "Ai hurd ship, tho ai alo hil mai waif with the tha plintz.",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
+	},
+	"Where_Tikimp_Reply": {
+		"text": "Mai frind, yir in it!",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
+	},
+	"What_Tikimp_Reply": {
+		"text": "This tikimp iz kald Big. Ai dew nawt no if it’s bikuz it hez ulwiz bin smawl end our foundirs hed e sins ev hyewmir, or mebi bikuz et hez ulwiz bin clos tew this big mountain.",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
+	},
+	"Where_Mother_Nature_Reply": {
+		"text": "Wut e funi theang tew esk, sheaz ul uround es!",
 		"choices": [
 			{ "label": "Continue", "next": "repeat_start" }
 		]
 	},
 	"Where_Faitgaid_Reply": {
-		"text": "Our faitgaid iz Maik, hi tandz tew tha it ev Jin.",
+		"text": "Maik iz tew mai north end thin mai et.",
 		"choices": [
 			{ "label": "Continue", "next": "repeat_start" }
 		]
 	},
+	"Where_Predewser_Reply": {
+		"text": "Jin iz tew mai north end thin mai wet.",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
+	},
+	"What_Faitgaid_Reply": {
+		"text": "Yull hev tew esk Jin.",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
+	},
+	"What_Predewser_Reply": {
+		"text": "Yull hev tew esk Maik.",
+		"choices": [
+			{ "label": "Continue", "next": "repeat_start" }
+		]
+	},
+
 	"Teve_Confused_Repeat": {
 		"speaker": "EOIN",
 		"portrait": "guide",
@@ -232,10 +393,86 @@ func resolve_dynamic_node(target_node: String, submitted_words: Array[String]) -
 			return "Help_Plant"
 
 		"route_repeat_question":
-			if submitted_words in [["wir", "iz", "tha", "predewser"], ["wir", "iz", "predewser"], ["wir", "iz", "yir", "predewser"]]:
-				return "Where_Predewser_Reply"
-			elif submitted_words in [["wir", "iz", "tha", "faitgaid"], ["wir", "iz", "faitgaid"], ["wir", "iz", "yir", "faitgaid"]]:
+			if submitted_words in [["wir", "or", "yir", "neberz", "from"], ["wir", "or", "yir", "neberz", "frem"]]:
+				return "Where_Neighbors_From_Reply"
+			elif submitted_words in [
+				["wir", "or", "yu", "frehm"], ["wir", "or", "yu", "frem"], ["wir", "or", "yu", "from"],
+				["wir", "or", "yew", "frehm"], ["wir", "or", "yew", "frem"], ["wir", "or", "yew", "from"]
+			]:
+				return "Where_You_From_Reply"
+			elif submitted_words in [["mehther", "necher"], ["mether", "necher"]]:
+				return "Mother_Nature_Reply"
+			elif submitted_words in [["wochi", "dew"], ["wochih", "dew"], ["wut", "dew", "yew", "dew"]]:
+				return "What_You_Do_Reply"
+			elif submitted_words in [
+				["wir", "tikimp"], ["wir", "es", "tikimp"], ["wir", "iz", "tikimp"],
+				["wir", "yir", "tikimp"], ["wir", "es", "yir", "tikimp"], ["wir", "iz", "yir", "tikimp"],
+				["wir", "tikimp", "et"], ["wir", "es", "tikimp", "et"], ["wir", "iz", "tikimp", "et"],
+				["wir", "yir", "tikimp", "et"], ["wir", "es", "yir", "tikimp", "et"], ["wir", "iz", "yir", "tikimp", "et"]
+			]:
+				return "Where_Tikimp_Reply"
+			elif submitted_words in [
+				["wut", "tikimp"], ["wut", "es", "tikimp"], ["wut", "iz", "tikimp"],
+				["wut", "yir", "tikimp"], ["wut", "es", "yir", "tikimp"], ["wut", "iz", "yir", "tikimp"]
+			]:
+				return "What_Tikimp_Reply"
+			elif submitted_words in [
+				["wir", "mehther", "necher"], ["wir", "mether", "necher"],
+				["wir", "es", "mehther", "necher"], ["wir", "iz", "mehther", "necher"],
+				["wir", "es", "mether", "necher"], ["wir", "iz", "mether", "necher"],
+				["wir", "mehther", "necher", "et"], ["wir", "mether", "necher", "et"],
+				["wir", "es", "mehther", "necher", "et"], ["wir", "iz", "mehther", "necher", "et"],
+				["wir", "es", "mether", "necher", "et"], ["wir", "iz", "mether", "necher", "et"]
+			]:
+				return "Where_Mother_Nature_Reply"
+			elif submitted_words in [
+				["wir", "faitgait"], ["wir", "faitgaid"],
+				["wir", "es", "faitgait"], ["wir", "es", "faitgaid"],
+				["wir", "iz", "faitgait"], ["wir", "iz", "tha", "faitgaid"], ["wir", "iz", "faitgaid"],
+				["wir", "yir", "faitgait"], ["wir", "yir", "faitgaid"],
+				["wir", "es", "yir", "faitgait"], ["wir", "es", "yir", "faitgaid"],
+				["wir", "iz", "yir", "faitgait"], ["wir", "iz", "yir", "faitgaid"],
+				["wir", "faitgait", "et"], ["wir", "faitgaid", "et"],
+				["wir", "es", "faitgait", "et"], ["wir", "es", "faitgaid", "et"],
+				["wir", "iz", "faitgait", "et"], ["wir", "iz", "faitgaid", "et"],
+				["wir", "yir", "faitgait", "et"], ["wir", "yir", "faitgaid", "et"],
+				["wir", "es", "yir", "faitgait", "et"], ["wir", "es", "yir", "faitgaid", "et"],
+				["wir", "iz", "yir", "faitgait", "et"], ["wir", "iz", "yir", "faitgaid", "et"]
+			]:
 				return "Where_Faitgaid_Reply"
+			elif submitted_words in [
+				["wir", "predusser"], ["wir", "predewser"],
+				["wir", "es", "predusser"], ["wir", "es", "predewser"],
+				["wir", "iz", "predusser"], ["wir", "iz", "tha", "predewser"], ["wir", "iz", "predewser"],
+				["wir", "yir", "predusser"], ["wir", "yir", "predewser"],
+				["wir", "es", "yir", "predusser"], ["wir", "es", "yir", "predewser"],
+				["wir", "iz", "yir", "predusser"], ["wir", "iz", "yir", "predewser"],
+				["wir", "predusser", "et"], ["wir", "predewser", "et"],
+				["wir", "es", "predusser", "et"], ["wir", "es", "predewser", "et"],
+				["wir", "iz", "predusser", "et"], ["wir", "iz", "predewser", "et"],
+				["wir", "yir", "predusser", "et"], ["wir", "yir", "predewser", "et"],
+				["wir", "es", "yir", "predusser", "et"], ["wir", "es", "yir", "predewser", "et"],
+				["wir", "iz", "yir", "predusser", "et"], ["wir", "iz", "yir", "predewser", "et"]
+			]:
+				return "Where_Predewser_Reply"
+			elif submitted_words in [
+				["wut", "faitgait"], ["wut", "faitgaid"],
+				["wut", "es", "faitgait"], ["wut", "es", "faitgaid"],
+				["wut", "iz", "faitgait"], ["wut", "iz", "faitgaid"],
+				["wut", "e", "faitgait"], ["wut", "e", "faitgaid"],
+				["wut", "es", "e", "faitgait"], ["wut", "es", "e", "faitgaid"],
+				["wut", "iz", "e", "faitgait"], ["wut", "iz", "e", "faitgaid"]
+			]:
+				return "What_Faitgaid_Reply"
+			elif submitted_words in [
+				["wut", "predusser"], ["wut", "predewser"],
+				["wut", "es", "predusser"], ["wut", "es", "predewser"],
+				["wut", "iz", "predusser"], ["wut", "iz", "predewser"],
+				["wut", "e", "predusser"], ["wut", "e", "predewser"],
+				["wut", "es", "e", "predusser"], ["wut", "es", "e", "predewser"],
+				["wut", "iz", "e", "predusser"], ["wut", "iz", "e", "predewser"]
+			]:
+				return "What_Predewser_Reply"
 			elif submitted_words in [["neberz"], ["yir", "neberz"], ["etek"], ["yir", "etek"]]:
 				return "Help_Fight"
 			elif submitted_words in [["ground"], ["necher"], ["mether", "necher"], ["yir", "ground"]]:
