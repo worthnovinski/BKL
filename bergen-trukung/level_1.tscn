@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dbxr4ktwwdyif" path="res://Structures/Buildings/Interior/Interior_Walls_01.png" id="14_ubhxj"]
 [ext_resource type="PackedScene" uid="uid://djaaweuld5yp1" path="res://OrthographyTab.tscn" id="16_65or1"]
 [ext_resource type="PackedScene" uid="uid://n83aibn8eyhr" path="res://CryoSleepPod.tscn" id="17_lhbbi"]
+[ext_resource type="PackedScene" uid="uid://bod0u1etrdefd" path="res://log.tscn" id="18_gjkv5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rka8t"]
 texture = ExtResource("2_rka8t")
@@ -5813,6 +5814,7 @@ position = Vector2(-8, -30)
 
 [node name="CanvasLayer" parent="." unique_id=1605704785 instance=ExtResource("3_hn12h")]
 visible = false
+guide_portrait = null
 
 [node name="CanvasLayer2" parent="." unique_id=869645673 instance=ExtResource("4_ihfcg")]
 visible = false
@@ -5955,3 +5957,7 @@ position = Vector2(-42, 266)
 
 [node name="CanvasLayer3" parent="." unique_id=1198302702 instance=ExtResource("16_65or1")]
 visible = false
+
+[node name="CanvasLayer4" parent="." unique_id=1889157113 instance=ExtResource("18_gjkv5")]
+
+[node name="CanvasLayer5" parent="." unique_id=153584267 instance=ExtResource("18_gjkv5")]

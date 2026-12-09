@@ -1,6 +1,20 @@
 extends Node
 
 signal lexicon_updated
+signal history_updated
+
+var dialogue_history: Array[Dictionary] = []
+
+
+func log_dialogue_line(speaker: String, text: String, is_tivan: bool = true) -> void:
+	dialogue_history.append({
+		"speaker": speaker,
+		"text": text,
+		"is_tivan": is_tivan
+	})
+	history_updated.emit()
+
+
 
 var master_dictionary: Dictionary = {
 	"hello": "hello",
@@ -427,6 +441,30 @@ func try_decode_word(word: String, selected_rules: Array[String]) -> Dictionary:
 	
 	var preview := _generate_partial_preview(key, selected_rules)
 	return { "success": false, "preview": preview }
+
+var era1_outcome: String = "none" # "harvest", "weapons", or "none"
+var coined_peas_word: String = "piz"
+var coined_guns_word: String = "gen"
+
+
+
+func evolve_era_one_word(raw_word: String) -> String:
+	var w := raw_word.strip_edges().to_lower()
+	if w.is_empty():
+		return w
+
+	if w.ends_with("k") or w.ends_with("t") or w.ends_with("p"):
+		w = w.substr(0, w.length() - 1)
+
+	w = w.replace("p", "f")
+
+	w = w.replace("ch", "sh")
+
+	w = w.replace("ti", "sha")
+
+	return w
+
+
 
 func _generate_partial_preview(word: String, selected_rules: Array[String]) -> String:
 	var temp := word

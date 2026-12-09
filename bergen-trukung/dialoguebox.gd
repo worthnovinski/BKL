@@ -94,6 +94,11 @@ func _show_node(node_id: String) -> void:
 			current_npc.flags[flag_name] = true
 
 	name_label.text = node_data.get("speaker", current_npc.npc_name)
+	var speaker_name: String = node_data.get("speaker", current_npc.npc_name)
+	name_label.text = speaker_name
+	var is_tivan_line: bool = node_data.get("log_lexicon", true)
+	Lexicon.log_dialogue_line(speaker_name, raw_text, is_tivan_line)
+
 	
 	var portrait_key: String = node_data.get("portrait", "")
 	if portrait_key == "guide" and guide_portrait != null:
@@ -134,6 +139,9 @@ func _add_choice_button(choice: Dictionary) -> void:
 
 
 func _handle_choice(choice: Dictionary) -> void:
+
+
+	
 	var action: String = choice.get("action", "")
 	if action == "build_statement":
 		_open_sentence_builder(choice)
@@ -141,6 +149,10 @@ func _handle_choice(choice: Dictionary) -> void:
 		_open_word_naming_box(choice)
 	else:
 		_show_node(choice.get("next", ""))
+	
+	var label_text: String = choice.get("label", "")
+	if action == "" and label_text not in ["Continue", "Leave", "[Try again]"]:
+		Lexicon.log_dialogue_line("Arthur", label_text, false)
 
 
 func _open_word_naming_box(choice: Dictionary) -> void:
@@ -162,7 +174,7 @@ func _open_word_naming_box(choice: Dictionary) -> void:
 	var submit_btn := Button.new()
 	submit_btn.text = "Submit"
 	row.add_child(submit_btn)
-
+	
 	var submit_fn := func():
 		var coined := line_edit.text.strip_edges().to_lower()
 		if coined == "":
@@ -172,7 +184,12 @@ func _open_word_naming_box(choice: Dictionary) -> void:
 		var definition: String = choice.get("definition", "peas")
 		Lexicon.master_dictionary[coined] = definition
 		Lexicon.learn_word(coined)
+		if definition == "peas":
+			Lexicon.coined_peas_word = coined
+		elif definition == "gun":
+			Lexicon.coined_guns_word = coined
 		_show_node(choice.get("next", ""))
+
 
 	submit_btn.pressed.connect(submit_fn)
 	line_edit.text_submitted.connect(func(_new_text: String): submit_fn.call())
@@ -217,6 +234,10 @@ func _on_statement_submitted(submitted_words: Array[String]) -> void:
 
 	active_builder_choice = {}
 	_show_node(next_node)
+	
+	if not submitted_words.is_empty():
+		Lexicon.log_dialogue_line("Arthur", " ".join(submitted_words), true)
+
 
 
 func _get_lexicon_words() -> Dictionary:

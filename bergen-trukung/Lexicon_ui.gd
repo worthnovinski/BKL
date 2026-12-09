@@ -2,15 +2,22 @@ extends CanvasLayer
 
 @onready var word_list: VBoxContainer = %WordList
 
+
 func _ready() -> void:
 	hide()
 	Lexicon.lexicon_updated.connect(_refresh_list)
 
+
 func _unhandled_input(event: InputEvent) -> void:
+	# Prevent pressing 'L' from opening the Lexicon while typing in a text box
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		return
+
 	if event.is_action_pressed("Lexicon"):
 		visible = !visible
 		if visible:
 			_refresh_list()
+
 
 func _refresh_list() -> void:
 	for child in word_list.get_children():
