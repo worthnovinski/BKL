@@ -5928,7 +5928,7 @@ position = Vector2(46, 262)
 position = Vector2(-68, -216)
 
 [node name="StaticBody2D4" parent="." unique_id=913151501 instance=ExtResource("11_1pe0h")]
-position = Vector2(-226, -96)
+position = Vector2(-220, -96)
 
 [node name="StaticBody2D5" parent="." unique_id=1442104041 instance=ExtResource("12_27bay")]
 position = Vector2(112, -216)

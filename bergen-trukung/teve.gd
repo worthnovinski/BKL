@@ -101,12 +101,12 @@ var flags: Dictionary = {}
 		]
 	},
 	"Help_Plant": {
-		"text": "If yir so shir, yew ken tel tew our predewser. Lit mi no if yew wont tew tel egen",
+		"text": "If yir so shir, yew kin tel tew our predewser. Lit mi no if yew wont tew tel egen",
 		"set_flags": ["quest_talk_to_predewser"],
 		"choices": []
 	},
 	"Help_Fight": {
-		"text": "If yir so shir, yew ken tel tew our faitgaid. Lit mi no if yew wont tew tel egen",
+		"text": "If yir so shir, yew kin tel tew our faitgaid. Lit mi no if yew wont tew tel egen",
 		"set_flags": ["quest_talk_to_faitgaid"],
 		"choices": []
 	},

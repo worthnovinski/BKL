@@ -108,6 +108,11 @@ var master_dictionary: Dictionary = {
 	"win" : "when or win",
 	"wuz" : "was",
 	"sum" : "some or sum",
+	"sin" : "seen",
+	"kood" : "could",
+	"med" : "made",
+	"yewz" : "use",
+	"sho" : "show",
 	
 	
 	
@@ -138,7 +143,6 @@ var known_words: Dictionary = {
 	"er" : true,
 	"frem" : true,
 	"bet" : true,
-	"kin" : true,
 	"til" : true,
 	"yir" : true,
 	"hir" : true,
@@ -188,7 +192,9 @@ var known_words: Dictionary = {
 	"win" : true,
 	"wuz" : true,
 	"sum" : true,
-	
+	"kood" : true,
+	"yewz" : true,
+	"sho" : true,
 
 	
 }
@@ -370,7 +376,16 @@ var etymology_data: Dictionary = {
 		"english": "used",
 		"rules": ["drop_s_before_t"]
 		
-	}
+	},"med":{
+		"english": "made",
+		"rules": ["ay_to_e"]
+		
+	},"kin":{
+		"english": "can",
+		"rules": ["ay_to_e"]
+		
+	}, 
+	
 	
 }
 
